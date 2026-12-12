@@ -28,6 +28,12 @@ export function getSeoText(lang: string = "es"): SeoText {
   return lang === "en" ? seoTexts.en : seoTexts.es;
 }
 
+/** Etiqueta de Open Graph por idioma. */
+export const ogLocales: Record<SeoLang, string> = {
+  es: "es_AR",
+  en: "en_US",
+};
+
 export const seoConfig = {
   siteName: "Code by Pittana",
   title: seoTexts.es.title,
@@ -37,6 +43,5 @@ export const seoConfig = {
   locale: "es_AR",
   themeColor: "#1C1C21",
   twitterHandle: "@CodeByPittana",
-  // Imagen social generada por src/app/opengraph-image.tsx.
-  ogImage: `${siteUrl}/opengraph-image`,
+  // La imagen social la generan los archivos opengraph-image de src/app/[locale], una por idioma.
 };

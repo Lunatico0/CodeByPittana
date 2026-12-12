@@ -8,20 +8,28 @@ import Carousel from "@ui/Carousel";
 import PrivateRepoBadge from "@sections/Projects/PrivateRepoBadge";
 import type { ProjectCardData } from "@typings/project";
 import { markdownComponents } from "@lib/markdownComponents";
-import { ProjectPageProps } from '@typings/projectPage';
 import { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { seoConfig } from "@data/seoConfig";
+import { getSeoLang } from "@lib/seoLang";
+
+type ProjectPageProps = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  return projectMetadata(await getProject(slug));
+  const { locale: rawLocale, slug } = await params;
+  const locale = getSeoLang(rawLocale);
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return projectMetadata(await getProject(slug), locale, t("projectNotFound", { author: seoConfig.author }));
 }
 
 export default async function ProjectDetail(props: ProjectPageProps) {
-  const { slug } = await props.params;
+  const { locale, slug } = await props.params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "errors" });
   const project = await getProject(slug);
 
   if (!project) {
-    return <div className="p-8 text-center text-red-400">Proyecto no encontrado</div>;
+    return <div className="p-8 text-center text-red-400">{t("projectNotFound")}</div>;
   }
 
   const fullProject: ProjectCardData = {

@@ -1,4 +1,4 @@
-import { seoConfig } from "@data/seoConfig";
+import { seoConfig, getSeoText } from "@data/seoConfig";
 
 const socialLinks = {
   linkedin: "https://www.linkedin.com/in/patricio-pittana",
@@ -7,16 +7,18 @@ const socialLinks = {
   instagram: "https://www.instagram.com/codebypittana",
 };
 
-export default function JsonLdPerson() {
+export default function JsonLdPerson({ locale = "es" }: { locale?: string }) {
+  const description = getSeoText(locale).description;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${seoConfig.url}#patricio-angel-pittana`,
     "name": "Patricio Ángel Pittana",
-    "url": seoConfig.url,
+    "url": `${seoConfig.url}/${locale === "en" ? "en" : "es"}`,
+    "inLanguage": locale === "en" ? "en" : "es",
     "image": `${seoConfig.url}/favicon.svg`,
     "jobTitle": "Full Stack Engineer",
-    "description": seoConfig.description,
+    "description": description,
     "email": "mailto:contacto@codebypittana.com",
     "nationality": "Argentina",
     "address": {
@@ -28,11 +30,14 @@ export default function JsonLdPerson() {
       { "@type": "EducationalOrganization", "name": "CoderHouse" },
       { "@type": "EducationalOrganization", "name": "Universidad Tecnológica Nacional (UTN)" }
     ],
-    "knowsLanguage": ["Spanish", "English"],
+    "knowsLanguage": [
+      { "@type": "Language", "name": "Spanish", "alternateName": "es" },
+      { "@type": "Language", "name": "English", "alternateName": "en" }
+    ],
     "occupation": {
       "@type": "Occupation",
       "name": "Full Stack Engineer",
-      "description": seoConfig.description
+      "description": description
     },
     "hasOccupation": {
       "@type": "Occupation",

@@ -1,30 +1,36 @@
 import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getCvData } from '@/src/lib/cvData';
 import CvRenderer from '@components/cv/CvRenderer';
-import { CvPageProps } from '@typings/cvPage';
 import { seoConfig } from '@data/seoConfig';
+import { getSeoLang } from '@lib/seoLang';
 import { Metadata } from 'next';
 
+type CvPageProps = { params: Promise<{ locale: string; slug: string }> };
+
 export async function generateMetadata({ params }: CvPageProps): Promise<Metadata> {
-  const finalParams = await params;
-  const { slug } = finalParams;
+  const { locale: rawLocale, slug } = await params;
+  const locale = getSeoLang(rawLocale);
+  const t = await getTranslations({ locale, namespace: 'meta.cvOnline' });
+  const author = seoConfig.author;
 
   const parts = slug.split('-');
   if (parts.length !== 2) {
     return {
-      title: "CV Online | Patricio Pittana",
-      description: "Currículum Vitae profesional de Patricio Pittana.",
+      title: t('fallbackTitle', { author }),
+      description: t('fallbackDescription', { author }),
       robots: { index: false },
     };
   }
 
   const [langCode, layoutType] = parts;
-  const lang = langCode === 'es' ? 'Español' : langCode === 'en' ? 'Inglés' : 'Idioma Desconocido';
-  const layout = layoutType === 'visual' ? 'Visual' : layoutType === 'harvard' ? 'Harvard' : 'Formato Desconocido';
+  const language = langCode === 'es' ? t('languageEs') : langCode === 'en' ? t('languageEn') : t('unknownLanguage');
+  const layout = layoutType === 'visual' ? 'Visual' : layoutType === 'harvard' ? 'Harvard' : t('unknownLayout');
 
-  const pageTitle = `CV Online (${lang} - ${layout}) | ${seoConfig.author}`;
-  const pageDescription = `Currículum Vitae profesional de ${seoConfig.author} en formato ${layout} (${langCode.toUpperCase()}). Experiencia en desarrollo Full Stack.`;
-  const canonicalUrl = `${seoConfig.url}/cv-online/${slug}`;
+  const pageTitle = t('title', { language, layout, author });
+  const pageDescription = t('description', { layout, code: langCode.toUpperCase(), author });
+  const canonicalUrl = `${seoConfig.url}/${locale}/cv-online/${slug}`;
+  const ogImage = `${seoConfig.url}/${locale}/opengraph-image`;
 
   return {
     title: pageTitle,
@@ -38,17 +44,17 @@ export async function generateMetadata({ params }: CvPageProps): Promise<Metadat
       url: canonicalUrl,
       images: [
         {
-          url: seoConfig.ogImage,
+          url: ogImage,
           width: 1200,
           height: 630,
-          alt: `Vista previa del CV de ${seoConfig.author}`,
+          alt: t('previewAlt', { author }),
         },
       ],
     },
     twitter: {
       title: pageTitle,
       description: pageDescription,
-      images: [seoConfig.ogImage],
+      images: [ogImage],
     },
     robots: {
       index: false,
@@ -61,8 +67,8 @@ export async function generateMetadata({ params }: CvPageProps): Promise<Metadat
 }
 
 export default async function CvOnlinePage({ params }: CvPageProps) {
-  const finalParams = await params;
-  const { slug } = finalParams;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
 
   const parts = slug.split('-');
   if (parts.length !== 2) {

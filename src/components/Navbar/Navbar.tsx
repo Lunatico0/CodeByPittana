@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, useMemo } from "react";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
+import { Link, usePathname } from "@/src/i18n/navigation";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import DownloadCvButton from "@ui/DownloadCvButton";
+import LanguageSwitcher from "@components/Navbar/LanguageSwitcher";
 import LogoCodeByPittana from "@components/ui/LogoCodeByPittana";
 import useClickOutside from "@hooks/useClickOutside";
 import { useActiveSection, DESKTOP_SECTION_IDS, MOBILE_SECTION_IDS } from "@hooks/useActiveSection";
@@ -18,6 +19,7 @@ export default function Navbar() {
   const [isHeroVisible, setIsHeroVisible] = useState(true);
   const isMobile = useMediaQuery('(max-width: 768px)');
   const pathname = usePathname();
+  const t = useTranslations("nav");
 
   const sectionIdsToObserve = useMemo(() =>
     isMobile ? MOBILE_SECTION_IDS : DESKTOP_SECTION_IDS,
@@ -37,12 +39,13 @@ export default function Navbar() {
   return (
     <nav
       ref={navRef}
+      aria-label={t("primary")}
       className="w-full bg-secondary/40 backdrop-blur-md sticky top-0 z-50 border-b border-accent/40 "
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-2 ">
         {/* === LOGO === */}
         <li className="list-none">
-          <Link href="/#hero" className="relative">
+          <Link href="/#hero" className="relative" aria-label={t("goHome")}>
             <LogoCodeByPittana
               isHeroVisible={isHeroVisible}
               neonColors={["#ff00cc", "#b26fff", "#00ffff"]}
@@ -54,14 +57,14 @@ export default function Navbar() {
         </li>
 
         {/* === NAV LINKS DESKTOP === */}
-        <ul className="hidden md:flex gap-x-3 text-sm font-medium">
-          {links.map(({ href, label, id }) => {
+        <ul className="hidden md:flex gap-x-1 lg:gap-x-3 text-sm font-medium">
+          {links.map(({ href, id }) => {
             const isActive = activeSectionId === id;
             return (
               <li key={href} className="relative">
                 <Link
                   href={href}
-                  className={`relative px-5 py-3 transition-colors duration-200 ${isActive
+                  className={`relative px-3 lg:px-5 py-3 transition-colors duration-200 ${isActive
                     ? "text-text"
                     : "text-text/40 hover:text-text"
                     }`}
@@ -77,23 +80,26 @@ export default function Navbar() {
                       }}
                     />
                   )}
-                  {label}
+                  {t(`links.${id}`)}
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        {/* === CV BUTTON DESKTOP === */}
-        <div className="hidden lg:block">
-          <DownloadCvButton className="!py-2 text-sm" />
+        {/* === CV BUTTON + IDIOMA DESKTOP === */}
+        <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:block">
+            <DownloadCvButton className="!py-2 text-sm" />
+          </div>
+          <LanguageSwitcher />
         </div>
 
         {/* === MOBILE MENU ICON === */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-text focus:outline-none"
-          aria-label="Toggle menu"
+          aria-label={t("toggleMenu")}
         >
           {isOpen ? (
             <CloseRoundedIcon sx={{ fontSize: 30 }} />
@@ -113,7 +119,7 @@ export default function Navbar() {
               style={{ transformOrigin: 'top center' }}
             >
               {
-                mobileLinks.map(({ href, label, id }) => {
+                mobileLinks.map(({ href, id }) => {
                   const isActive = activeSectionId === id;
                   return (
                     <Link
@@ -122,7 +128,7 @@ export default function Navbar() {
                       onClick={() => setIsOpen(false)}
                       className={`w-full text-center py-3 rounded-xl transition-colors duration-200 text-text/60 hover:text-text hover:bg-primary/10 ${isActive && 'bg-primary/20 border-tertiary/50 border'}`}
                     >
-                      {label}
+                      {t(`links.${id}`)}
                     </Link>
                   );
                 })}
@@ -130,6 +136,7 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="w-full min-h-11 !bg-primary/10"
               />
+              <LanguageSwitcher touch onSwitch={() => setIsOpen(false)} />
             </motion.div>
           )}
         </AnimatePresence>

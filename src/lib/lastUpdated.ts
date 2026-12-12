@@ -1,6 +1,9 @@
 // Fecha de "Última actualización" del pie. Lógica pura: sin Intl ni zona horaria.
 
-const MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+const MESES: Record<"es" | "en", string[]> = {
+  es: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
 
 const ISO_PREFIX = /^(\d{4})-(\d{2})-(\d{2})T/;
 
@@ -20,9 +23,10 @@ export function resolveLastUpdated(gitOutput: string | null | undefined, fallbac
   return parseYearMonth(trimmed) ? trimmed : fallbackIso;
 }
 
-/** "Dic 2026" a partir del año y mes del ISO. Cadena vacía si no es válido. */
-export function formatMonthYear(iso: string): string {
+/** "Dic 2026" (es) o "Dec 2026" (en) a partir del año y mes del ISO. Cadena vacía si no es válido; un idioma desconocido usa español. */
+export function formatMonthYear(iso: string, locale: string = "es"): string {
   const parsed = parseYearMonth(iso);
   if (!parsed) return "";
-  return `${MESES[parsed[1] - 1]} ${parsed[0]}`;
+  const months = locale === "en" ? MESES.en : MESES.es;
+  return `${months[parsed[1] - 1]} ${parsed[0]}`;
 }

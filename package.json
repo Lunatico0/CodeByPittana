@@ -7,7 +7,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/projectList.test.mjs src/lib/github.test.mjs src/lib/carousel.test.mjs src/lib/lastUpdated.test.mjs src/lib/seo.test.mjs src/lib/queHago.test.mjs src/hooks/useMediaQuery.test.mjs"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/projectList.test.mjs src/lib/github.test.mjs src/lib/carousel.test.mjs src/lib/lastUpdated.test.mjs src/lib/seo.test.mjs src/lib/queHago.test.mjs src/lib/i18n.test.mjs src/hooks/useMediaQuery.test.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
@@ -21,6 +21,7 @@
     "@types/nodemailer": "7.0.3",
     "framer-motion": "12.23.24",
     "next": "^16.0.7",
+    "next-intl": "4.17.2",
     "nodemailer": "7.0.10",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",

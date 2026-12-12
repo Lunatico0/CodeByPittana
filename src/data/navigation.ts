@@ -1,17 +1,23 @@
-import type { NavLink, NavId } from "@typings/navigation";
+import type { NavId } from "@typings/navigation";
 
-const allLinks: Record<string, NavLink> = {
-  hero: { href: "/#hero", id: 'hero', label: "Inicio" },
-  highlights: { href: "/#highlights", id: 'highlights', label: "Proceso" },
-  projects: { href: "/#projects", id: 'projects', label: "Proyectos" },
-  tech: { href: "/#tech", id: 'tech', label: "Habilidades" },
-  about: { href: "/#about", id: 'about', label: "Sobre mí" },
-  experience: { href: "/#experience", id: 'experience', label: "Experiencia" },
-  value: { href: "/#value", id: 'value', label: "Qué hago" },
-  contact: { href: "/#contact", id: 'contact', label: "Contacto" },
+// Los textos de los links viven en messages/{es,en}.json (nav.links.<id>); acá solo van destino e id.
+export interface NavItem {
+  href: string;
+  id: NavId;
+}
+
+const allLinks: Record<string, NavItem> = {
+  hero: { href: "/#hero", id: 'hero' },
+  highlights: { href: "/#highlights", id: 'highlights' },
+  projects: { href: "/#projects", id: 'projects' },
+  tech: { href: "/#tech", id: 'tech' },
+  about: { href: "/#about", id: 'about' },
+  experience: { href: "/#experience", id: 'experience' },
+  value: { href: "/#value", id: 'value' },
+  contact: { href: "/#contact", id: 'contact' },
 };
 
-const buildLinks = (keys: NavId[]): NavLink[] => {
+const buildLinks = (keys: NavId[]): NavItem[] => {
   return keys.map(key => allLinks[key]);
 };
 
@@ -45,15 +51,8 @@ export const SPALinks = buildLinks([
   'contact'
 ]);
 
-// export const pagesLinks: NavLink[] = buildLinks([
-//   'about',
-//   'contact',
-//   'projects',
-//   'experience',
-// ])
-
-export const pagesLinks = [
-  { href: "/about", id: 'about', label: "Sobre mí" },
-  { href: "/contact", id: 'contact', label: "Contacto" },
-  { href: "/projects", id: 'projects', label: "Proyectos" },
+export const pagesLinks: NavItem[] = [
+  { href: "/about", id: 'about' },
+  { href: "/contact", id: 'contact' },
+  { href: "/projects", id: 'projects' },
 ];

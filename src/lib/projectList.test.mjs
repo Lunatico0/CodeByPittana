@@ -253,3 +253,13 @@ test("datos reales: sin em dash ni en dash en los textos", () => {
   const dashes = new RegExp("[" + String.fromCharCode(0x2013, 0x2014) + "]");
   assert.equal(dashes.test(text), false);
 });
+
+test("next.config: las redirecciones con prefijo de idioma conservan el idioma y /services no hace loop", async () => {
+  const redirects = await nextConfig.redirects();
+  const bySource = Object.fromEntries(redirects.map((r) => [r.source, r.destination]));
+  assert.equal(bySource["/:locale(es|en)/projects/tireops"], "/:locale/projects/controlCubiertas");
+  assert.equal(bySource["/services"], "/#value");
+  assert.equal(bySource["/:locale(es|en)/services"], "/:locale#value");
+  // Ningun destino coincide con su propio origen.
+  for (const r of redirects) assert.notEqual(r.source, r.destination);
+});

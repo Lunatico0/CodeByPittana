@@ -1,0 +1,67 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/src/i18n/navigation";
+import { routing } from "@/src/i18n/routing";
+
+interface LanguageSwitcherProps {
+  className?: string;
+  /** Área táctil de 44 px (menú mobile). */
+  touch?: boolean;
+  onSwitch?: () => void;
+}
+
+/** Selector compacto "ES · EN": cambia el idioma conservando la ruta, la query y el hash. */
+export default function LanguageSwitcher({ className = "", touch = false, onSwitch }: LanguageSwitcherProps) {
+  const t = useTranslations("common");
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const labels: Record<(typeof routing.locales)[number], { text: string; aria: string }> = {
+    es: { text: t("languageEs"), aria: t("switchToEs") },
+    en: { text: t("languageEn"), aria: t("switchToEn") },
+  };
+
+  const change = (next: (typeof routing.locales)[number]) => {
+    if (next === locale) return;
+    onSwitch?.();
+    router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: next, scroll: false });
+  };
+
+  const sizing = touch ? "min-h-11 min-w-11 px-3" : "px-2.5 py-1.5";
+
+  return (
+    <div
+      role="group"
+      aria-label={t("language")}
+      className={`inline-flex items-center rounded-full border border-accent/40 p-0.5 text-sm font-medium ${className}`}
+    >
+      {routing.locales.map((code, index) => {
+        const isActive = code === locale;
+        return (
+          <span key={code} className="inline-flex items-center">
+            {index > 0 && (
+              <span aria-hidden="true" className="text-text/30 select-none">
+                ·
+              </span>
+            )}
+            <button
+              type="button"
+              lang={code}
+              aria-label={labels[code].aria}
+              aria-current={isActive ? "true" : undefined}
+              onClick={() => change(code)}
+              className={`${sizing} rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
+                ? "bg-primary/30 text-text"
+                : "text-text/40 hover:text-text"
+                }`}
+            >
+              {labels[code].text}
+            </button>
+          </span>
+        );
+      })}
+    </div>
+  );
+}

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { setRequestLocale } from "next-intl/server";
 import AboutSection from "@sections/About/About";
 import ContactSection from "@sections/Contact/ContactSection";
 import ExperienceSection from "@sections/Experience/ExperienceSection";
@@ -14,7 +15,9 @@ import { ExperienceData } from "@data/experience";
 import { HeroData } from "@data/hero";
 import { HighlightsData } from '@data/highlights';
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
 
   return (
     <Suspense fallback={<Loading />}>

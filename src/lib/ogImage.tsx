@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { seoConfig } from "@data/seoConfig";
+import { getSeoText } from "@data/seoConfig";
 import { truncateText } from "@lib/seo";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -15,6 +15,16 @@ const C = {
   text: "#E8E8E8",
   gray: "#a5a5af",
 };
+
+/** Textos de la imagen social en el idioma de la página. */
+export interface OgTexts {
+  /** Frase de disponibilidad de la home. */
+  available: string;
+  /** Chip junto a la disponibilidad. */
+  remote: string;
+  /** Rótulo de la imagen de proyecto, antes de "Patricio Pittana". */
+  project: string;
+}
 
 const GRADIENT = `linear-gradient(90deg, ${C.tertiary}, ${C.primary})`;
 const HOST = "codebypittana.vercel.app";
@@ -113,7 +123,7 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
 }
 
-function HomeImage() {
+function HomeImage({ texts }: { texts: OgTexts }) {
   return (
     <Frame>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", padding: "56px 72px" }}>
@@ -144,7 +154,7 @@ function HomeImage() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ fontSize: 28, color: C.gray }}>Disponible para roles full stack remotos</div>
+          <div style={{ fontSize: 28, color: C.gray }}>{texts.available}</div>
           <div
             style={{
               display: "flex",
@@ -155,7 +165,7 @@ function HomeImage() {
               padding: "4px 20px",
             }}
           >
-            Remoto
+            {texts.remote}
           </div>
         </div>
       </div>
@@ -173,7 +183,7 @@ export interface OgProject {
 
 const SHOT = { w: 600, h: 478 };
 
-function ProjectImage({ project }: { project: OgProject }) {
+function ProjectImage({ project, texts }: { project: OgProject; texts: OgTexts }) {
   const hasShot = project.screenshot !== null;
   const nameSize = project.name.length > 16 ? 64 : 84;
   return (
@@ -189,7 +199,7 @@ function ProjectImage({ project }: { project: OgProject }) {
             paddingRight: hasShot ? 40 : 0,
           }}
         >
-          <div style={{ fontSize: 26, color: C.gray }}>Proyecto · Patricio Pittana</div>
+          <div style={{ fontSize: 26, color: C.gray }}>{texts.project} · Patricio Pittana</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: nameSize, fontWeight: 700, lineHeight: 1.05, ...gradientText }}>{project.name}</div>
             <div style={{ fontSize: 32, marginTop: 18, lineHeight: 1.25 }}>{project.summary}</div>
@@ -233,21 +243,25 @@ function ProjectImage({ project }: { project: OgProject }) {
   );
 }
 
-export async function homeOgImage(): Promise<ImageResponse> {
-  return new ImageResponse(<HomeImage />, { ...OG_SIZE, fonts: await loadFonts() });
+export async function homeOgImage(texts: OgTexts): Promise<ImageResponse> {
+  return new ImageResponse(<HomeImage texts={texts} />, { ...OG_SIZE, fonts: await loadFonts() });
 }
 
-export async function projectOgImage(project: {
-  name: string;
-  shortDescription?: string;
-  description?: string | null;
-  image?: string;
-  technologies?: string[];
-}): Promise<ImageResponse> {
+export async function projectOgImage(
+  project: {
+    name: string;
+    shortDescription?: string;
+    description?: string | null;
+    image?: string;
+    technologies?: string[];
+  },
+  texts: OgTexts,
+  locale: string = "es",
+): Promise<ImageResponse> {
   const [fonts, screenshot] = await Promise.all([loadFonts(), loadScreenshot(project.image, SHOT.w, SHOT.h)]);
-  const summary = truncateText(project.shortDescription || project.description || seoConfig.description, 110);
+  const summary = truncateText(project.shortDescription || project.description || getSeoText(locale).description, 110);
   const tags = (project.technologies ?? []).slice(0, 4);
-  return new ImageResponse(<ProjectImage project={{ name: project.name, summary, tags, screenshot }} />, {
+  return new ImageResponse(<ProjectImage project={{ name: project.name, summary, tags, screenshot }} texts={texts} />, {
     ...OG_SIZE,
     fonts,
   });

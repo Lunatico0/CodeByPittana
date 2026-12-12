@@ -1,15 +1,22 @@
 import React from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { SPALinks, pagesLinks } from "@data/navigation";
+import type { NavItem } from "@data/navigation";
 import { ContactData } from '@data/contact';
 import Navigation from '@components/Footer/Navigation';
 import InfoCard from '@ui/InfoCard';
 import { formatMonthYear, resolveLastUpdated } from '@lib/lastUpdated';
 
 export default function Footer() {
+  const t = useTranslations('footer');
+  const tNav = useTranslations('nav.links');
+  const locale = useLocale();
   const currentYear = new Date().getFullYear();
   const lastUpdated = formatMonthYear(
     resolveLastUpdated(process.env.NEXT_PUBLIC_LAST_UPDATED, new Date().toISOString()),
+    locale,
   );
+  const withLabels = (items: NavItem[]) => items.map(({ href, id }) => ({ href, label: tNav(id) }));
 
   return (
     <footer
@@ -23,28 +30,28 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-text">Patricio Pittana</h3>
 
             <p className="text-sm text-text/60">
-              Full Stack Engineer.
+              {t('role')}
             </p>
 
             {/* Aviso de Copyright y Atribución */}
             <p className="text-xs text-text/40 pt-2">
-              © {currentYear} CodeByPittana.dev. Algunos elementos están inspirados en la comunidad.
+              {t('copyright', { year: currentYear })}
             </p>
           </div>
 
           {/* --- Columna 2: Navegación --- */}
           <div className="space-y-2">
-            <h3 className="text-lg font-bold text-text">Navegación</h3>
+            <h3 className="text-lg font-bold text-text">{t('navigation')}</h3>
             <div className='flex flex-row space-x-20 justify-evenly md:justify-start text-start'>
-              <Navigation links={SPALinks} ulClassName="space-y-2" />
-              <Navigation links={pagesLinks} ulClassName="space-y-2" />
+              <Navigation links={withLabels(SPALinks)} ulClassName="space-y-2" />
+              <Navigation links={withLabels(pagesLinks)} ulClassName="space-y-2" />
             </div>
 
           </div>
 
           {/* --- Columna 3: Contacto y Tech Stack --- */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-text">Conéctate</h3>
+            <h3 className="text-lg font-bold text-text">{t('connect')}</h3>
 
             {/* Íconos de Redes Sociales */}
             <div className="flex space-x-4 justify-center md:justify-start">
@@ -53,7 +60,7 @@ export default function Footer() {
 
             {/* Crédito Tecnológico */}
             <div className="text-xs text-text/50 pt-2">
-              Construido con Next.js, React.js, Tailwind CSS y Framer Motion.
+              {t('builtWith')}
             </div>
           </div>
         </div>
@@ -61,10 +68,10 @@ export default function Footer() {
         {/* --- Fila Inferior (Base) --- */}
         <div className='flex justify-between'>
           <p className="mt-4 text-center text-xs text-text/50">
-            Hecho con dedicación desde Argentina 🇦🇷
+            {t('madeIn')}
           </p>
           <p className="mt-4 text-center text-xs text-text/50">
-            Última actualización: {lastUpdated}
+            {t('lastUpdated', { date: lastUpdated })}
           </p>
         </div>
       </div>

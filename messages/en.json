@@ -1,0 +1,80 @@
+{
+  "common": {
+    "language": "Language",
+    "languageEs": "ES",
+    "languageEn": "EN",
+    "switchToEs": "Switch to Spanish",
+    "switchToEn": "Switch to English"
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "toggleMenu": "Toggle menu",
+    "goHome": "Go to home",
+    "links": {
+      "hero": "Home",
+      "highlights": "Process",
+      "projects": "Projects",
+      "tech": "Skills",
+      "about": "About",
+      "experience": "Experience",
+      "value": "What I do",
+      "contact": "Contact"
+    }
+  },
+  "footer": {
+    "role": "Full Stack Engineer.",
+    "copyright": "© {year} CodeByPittana.dev. Some elements are inspired by the community.",
+    "navigation": "Navigation",
+    "connect": "Connect",
+    "builtWith": "Built with Next.js, React.js, Tailwind CSS and Framer Motion.",
+    "madeIn": "Made with care from Argentina 🇦🇷",
+    "lastUpdated": "Last updated: {date}"
+  },
+  "cv": {
+    "button": "Download CV",
+    "modalTitle": "Curriculum Vitae",
+    "language": "CV in English",
+    "selectFormat": "Select the format:",
+    "layoutVisual": "Sidebar (Visual)",
+    "layoutHarvard": "Harvard (Simple)",
+    "download": "Download (.pdf)",
+    "viewOnline": "View online"
+  },
+  "meta": {
+    "about": {
+      "title": "About | {author}",
+      "description": "Learn about my background, my approach and the technologies I work with every day."
+    },
+    "contact": {
+      "title": "Contact | {author}",
+      "description": "Get in touch to talk about remote full stack roles, collaborations or professional inquiries."
+    },
+    "projects": {
+      "title": "Projects | {author}",
+      "description": "Full Stack development projects: web apps with React and Next.js, backends with NestJS and Node.js, and offline-first mobile apps in Flutter."
+    },
+    "projectNotFound": "Project not found | {author}",
+    "cvOnline": {
+      "title": "Online CV ({language} - {layout}) | {author}",
+      "description": "Professional Curriculum Vitae of {author} in {layout} format ({code}). Full Stack development experience.",
+      "fallbackTitle": "Online CV | {author}",
+      "fallbackDescription": "Professional Curriculum Vitae of {author}.",
+      "previewAlt": "Preview of the CV of {author}",
+      "languageEs": "Spanish",
+      "languageEn": "English",
+      "unknownLanguage": "Unknown language",
+      "unknownLayout": "Unknown format"
+    }
+  },
+  "og": {
+    "available": "Available for remote full stack roles",
+    "remote": "Remote",
+    "project": "Project"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home",
+    "projectNotFound": "Project not found"
+  }
+}

@@ -1,4 +1,4 @@
-import Link from 'next/link.js'
+import { Link } from '@/src/i18n/navigation'
 import React from 'react'
 
 interface links {
