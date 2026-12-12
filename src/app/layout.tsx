@@ -1,6 +1,7 @@
 import "@styles/globals.css";
 import { Josefin_Sans } from "next/font/google";
 import { seoConfig } from "@data/seoConfig";
+import { pageMetadata } from "@lib/seo";
 import GlobalClientWrapper from "@/src/app/GlobalClientWrapper";
 import type { Metadata, Viewport } from "next";
 import JsonLdPerson from "@components/seo/JsonLdPerson";
@@ -15,36 +16,10 @@ const josefinSans = Josefin_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(seoConfig.url),
-  title: seoConfig.title,
-  description: seoConfig.description,
+  ...pageMetadata({ title: seoConfig.title, description: seoConfig.description, path: "" }),
   authors: [{ name: seoConfig.author }],
-  openGraph: {
-    type: "website",
-    locale: seoConfig.locale,
-    url: seoConfig.url,
-    siteName: seoConfig.siteName,
-    title: seoConfig.title,
-    description: seoConfig.description,
-    images: [
-      {
-        url: seoConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: seoConfig.title,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: seoConfig.title,
-    description: seoConfig.description,
-    images: [seoConfig.ogImage],
-  },
   icons: {
     icon: "/favicon.svg",
-  },
-  alternates: {
-    canonical: seoConfig.url,
   },
   robots: {
     index: true,

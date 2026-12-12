@@ -24,11 +24,6 @@ export default function JsonLdPerson() {
       "addressCountry": "AR"
     },
     "sameAs": Object.values(socialLinks),
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Freelance / Code by Pittana",
-      "url": seoConfig.url
-    },
     "alumniOf": [
       { "@type": "EducationalOrganization", "name": "CoderHouse" },
       { "@type": "EducationalOrganization", "name": "Universidad Tecnológica Nacional (UTN)" }

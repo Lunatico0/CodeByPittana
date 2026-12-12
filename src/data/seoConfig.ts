@@ -1,14 +1,42 @@
 const siteUrl = "https://codebypittana.vercel.app";
 
+export type SeoLang = "es" | "en";
+
+export interface SeoText {
+  title: string;
+  description: string;
+}
+
+const title = "Patricio Pittana | Full Stack Engineer · React, Next, NestJS, Flutter";
+
+/** Título y descripción por idioma, para que el paso de i18n los lea con getSeoText(lang). */
+export const seoTexts: Record<SeoLang, SeoText> = {
+  es: {
+    title,
+    description:
+      "Full Stack Engineer con TypeScript (React/Next.js, NestJS/Node.js) y apps mobile offline-first en Flutter. Disponible para roles remotos.",
+  },
+  en: {
+    title,
+    description:
+      "Full Stack Engineer building end to end with TypeScript (React/Next.js, NestJS/Node.js) and offline-first mobile apps in Flutter. Available for remote roles.",
+  },
+};
+
+/** Textos SEO del idioma pedido; cualquier otro cae al español. */
+export function getSeoText(lang: string = "es"): SeoText {
+  return lang === "en" ? seoTexts.en : seoTexts.es;
+}
+
 export const seoConfig = {
   siteName: "Code by Pittana",
-  title: "Patricio Pittana | Full Stack Engineer",
-  description:
-    "Full Stack Engineer: TypeScript (React / Next.js, NestJS / Node.js) y mobile offline-first en Flutter. Productos en producción con pagos, multi-tenancy y testing automatizado.",
+  title: seoTexts.es.title,
+  description: seoTexts.es.description,
   url: siteUrl,
-  author: "Patricio Ángel Pittana",
+  author: "Patricio Pittana",
   locale: "es_AR",
   themeColor: "#1C1C21",
   twitterHandle: "@CodeByPittana",
-  ogImage: `${siteUrl}/images/og-banner.png`,
+  // Imagen social generada por src/app/opengraph-image.tsx.
+  ogImage: `${siteUrl}/opengraph-image`,
 };

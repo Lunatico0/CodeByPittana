@@ -1,101 +1,19 @@
 import ReactMarkdown from "react-markdown";
-import { extraProjectDetails } from "@data/projectDetails";
-import { privateProjects } from "@data/privateProjects";
-import { fetchGithubRepos } from "@lib/github";
-import { findProjectBySlug, getProjectLinks, projectSlug } from "@lib/projectList";
+import { getProjectLinks } from "@lib/projectList";
+import { getProject } from "@lib/getProject";
+import { projectMetadata } from "@lib/seo";
 import Image from "next/image";
 import TechPill from "@ui/TechPill";
 import Carousel from "@ui/Carousel";
 import PrivateRepoBadge from "@sections/Projects/PrivateRepoBadge";
-import type { GithubRepo, ProjectCardData } from "@typings/project";
+import type { ProjectCardData } from "@typings/project";
 import { markdownComponents } from "@lib/markdownComponents";
 import { ProjectPageProps } from '@typings/projectPage';
-import { seoConfig } from '@data/seoConfig';
 import { Metadata } from 'next';
-
-/**
- * Busca el proyecto del slug: primero entre los privados (sin llamar a GitHub)
- * y después entre los repos de GitHub, sumando sus detalles locales.
- * Si GitHub falla, los privados igual se encuentran.
- */
-async function getProject(slug: string): Promise<ProjectCardData | undefined> {
-  const privateProject = findProjectBySlug<ProjectCardData>(slug, privateProjects, []);
-  if (privateProject) return privateProject;
-
-  const username = process.env.GITHUB_USERNAME ?? "";
-  let repos: GithubRepo[] = [];
-
-  try {
-    repos = await fetchGithubRepos(username);
-  } catch (error) {
-    console.error("Error fetching repos:", error);
-  }
-
-  const repo = findProjectBySlug(slug, [], repos);
-  if (!repo) return undefined;
-
-  const details =
-    (extraProjectDetails as Record<string, Partial<ProjectCardData>>)[repo.name] ?? {};
-
-  // El slug sale del nombre del repo, aunque los detalles pisen `name`.
-  return { ...repo, ...details, id: projectSlug(repo) };
-}
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getProject(slug);
-
-  if (!project) {
-    return {
-      title: `Proyecto no encontrado | ${seoConfig.siteName}`,
-      description: seoConfig.description,
-    };
-  }
-
-  const fullProject: Partial<ProjectCardData> = {
-    ...project,
-    shortDescription: project.shortDescription || project.description || seoConfig.description,
-    image: project.image || seoConfig.ogImage,
-  };
-
-  const pageTitle = `${fullProject.name} | ${seoConfig.author}`;
-  const pageDescription = fullProject.shortDescription;
-  const canonicalUrl = `${seoConfig.url}/projects/${projectSlug(project)}`;
-  const ogImageUrl = fullProject.image
-    ? (fullProject.image.startsWith("http")
-      ? fullProject.image
-      : `${seoConfig.url}${fullProject.image}`)
-    : seoConfig.ogImage;
-
-  return {
-    title: pageTitle,
-    description: pageDescription,
-
-    alternates: {
-      canonical: canonicalUrl,
-    },
-
-    openGraph: {
-      title: pageTitle,
-      description: pageDescription,
-      url: canonicalUrl,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: pageTitle,
-        },
-      ],
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title: pageTitle,
-      description: pageDescription,
-      images: [ogImageUrl],
-    },
-  };
+  return projectMetadata(await getProject(slug));
 }
 
 export default async function ProjectDetail(props: ProjectPageProps) {
