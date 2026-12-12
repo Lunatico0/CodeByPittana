@@ -5,6 +5,7 @@ import { fetchGithubRepos } from "@lib/github";
 import { findProjectBySlug, getProjectLinks, projectSlug } from "@lib/projectList";
 import Image from "next/image";
 import TechPill from "@ui/TechPill";
+import Carousel from "@ui/Carousel";
 import PrivateRepoBadge from "@sections/Projects/PrivateRepoBadge";
 import type { GithubRepo, ProjectCardData } from "@typings/project";
 import { markdownComponents } from "@lib/markdownComponents";
@@ -126,6 +127,8 @@ export default async function ProjectDetail(props: ProjectPageProps) {
             src={fullProject.image}
             alt={fullProject.name}
             fill
+            sizes="(min-width: 1280px) 1264px, 100vw"
+            quality={90}
             className="object-cover object-center rounded-xl"
             data-view-transition-name={`project-image-${slug}`}
             priority
@@ -157,6 +160,11 @@ export default async function ProjectDetail(props: ProjectPageProps) {
             {fullProject.longDescription}
           </ReactMarkdown>
         </div>
+      )}
+
+      {/* Galería */}
+      {fullProject.gallery && fullProject.gallery.length > 0 && (
+        <Carousel images={fullProject.gallery} label={`Capturas de ${fullProject.name}`} />
       )}
 
       {/* Links */}

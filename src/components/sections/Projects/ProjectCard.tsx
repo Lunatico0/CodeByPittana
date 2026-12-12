@@ -51,6 +51,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 fill
                 className={`${cardImage === '/favicon.svg' ? 'object-contain group-hover:-translate-y-0.5' : 'object-cover'} object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105`}
                 sizes="(max-width: 768px) 100vw, 50vw"
+                quality={90}
                 data-view-transition-name={`project-image-${slug}`}
               />
             </div>

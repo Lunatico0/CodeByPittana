@@ -26,6 +26,58 @@ Nació como **controlCubiertas**, una app de escritorio para un solo cliente, y 
       "Tailwind CSS"
     ],
   },
+  "LunaticAssist": {
+    // Repo público (Lunatico0/LunaticAssist), por eso la tarjeta lleva link al código.
+    // description "" evita que la tarjeta sume la descripción de GitHub a la de acá.
+    // Capturas con datos de ejemplo (proyecto "Acme"), sin mails ni nombres de clientes.
+    // Las capturas con datos reales de trabajo quedaron afuera a propósito.
+    name: "Lunatic",
+    image: "/images/lunatic.webp",
+    gallery: [
+      { src: "/images/lunatic/hoy.webp", alt: "Lunatic: pantalla Hoy con el chat del asistente, las sesiones, la agenda y el plan del día" },
+      { src: "/images/lunatic/chat.webp", alt: "Lunatic: el asistente resume el arreglo de una sesión y muestra las respuestas que llegaron de otras sesiones" },
+      { src: "/images/lunatic/sesiones.webp", alt: "Lunatic: sesiones de Claude Code, una esperando una decisión" },
+      { src: "/images/lunatic/cambios.webp", alt: "Lunatic: commits y archivos tocados del día en una sesión" },
+      { src: "/images/lunatic/calendario.webp", alt: "Lunatic: calendario semanal con las reuniones" },
+      { src: "/images/lunatic/vista.webp", alt: "Lunatic: visor de los archivos que generan las sesiones" },
+      { src: "/images/lunatic/modelos.webp", alt: "Lunatic: ajuste del modelo de IA por tipo de trabajo" },
+      { src: "/images/lunatic/uso.webp", alt: "Lunatic: uso y límites de la semana" },
+    ],
+    description: "",
+    shortDescription: "Mi asistente personal con IA: maneja varias sesiones de Claude Code a la vez, la IA le pide acciones tipadas que la app valida y aplica con deshacer, y se conecta con Outlook y Teams por MCP. Node sin dependencias.",
+    longDescription: `
+Asistente personal que diseñé y construí para organizar mi día de desarrollador, y que uso todos los días. Corre **solo en mi máquina** (servidor Node en 127.0.0.1 con interfaz web) y está hecho con **Node.js y JavaScript vanilla, sin dependencias de npm**. Lo más interesante es cómo integra la IA: no es un chat suelto, es una app que **orquesta agentes** y controla lo que la IA puede tocar.
+
+### Integración con IA
+- **Varias sesiones de Claude Code a la vez.** Abre sesiones interactivas en la carpeta de cada proyecto, les manda pedidos y recibe sus respuestas **por HTTP** en un buzón durable. Detecta cuáles están vivas (pid y hora de inicio del proceso), calcula su estado (trabajando, respondió, te necesita, inactiva) y avisa cuando una quedó **trabada** esperando un permiso.
+- **Acciones tipadas con deshacer.** La IA no edita ningún archivo: termina su respuesta con bloques de acción (17 tipos: plan del día, inbox, calendario personal, notas, seguimientos, abrir una sesión). El servidor **valida** cada una, la aplica de a una por vez y devuelve su acción inversa, así toda acción se puede deshacer desde la interfaz.
+- **Outlook y Teams por MCP, en solo lectura.** Los syncs lanzan Claude Code en modo restringido con los conectores MCP de Microsoft 365 y una **salida con esquema JSON fijo**. El servidor valida el resultado y recién ahí reemplaza el archivo anterior; si algo no valida, se conserva el viejo.
+- **Chat con resúmenes.** Cada respuesta empieza con una línea de resumen que escribe el mismo turno (sin una segunda llamada al modelo). El widget de escritorio muestra solo esa línea, para entender de un vistazo en medio de una reunión.
+- **Avisos y seguimientos.** "Avisame si no contesta en dos horas" crea un seguimiento que se cierra solo cuando llega el mensaje y, si vence, aparece como tarjeta. Todo se resuelve con el reloj local y **cero tokens**.
+- **Proveedores con respaldo.** Claude Code o cualquier servicio compatible con OpenAI (Ollama, LM Studio, OpenRouter). Si uno se queda sin cuota o sin crédito, o la red se cae, el chat pasa al siguiente.
+
+### Resiliencia
+- Escrituras atómicas de los archivos de datos y validación de cada uno antes de reemplazarlo.
+- Proceso de chat que **se reinicia solo con espera creciente**, retoma la misma conversación y ofrece "Reparar y reintentar" si una quedó trabada.
+- Clasificación de los fallos de cada proveedor (cuota, límite con espera, facturación, autenticación, red caída) para decidir si se salta, se marca agotado o se corta.
+- Los pedidos a sesiones sobreviven a un corte: el buzón HTTP las guarda aunque el proceso que preguntó ya haya terminado.
+
+### Lo técnico
+- Servidor HTTP propio con **eventos en vivo (SSE)** hacia la interfaz, solo en 127.0.0.1 y con chequeo de origen en cada pedido que no es GET.
+- Detección de novedades de Teams y Outlook sin pollear ninguna nube: lectura en solo lectura de la base de notificaciones de Windows con **node:sqlite** y **UI Automation**.
+- Widget de escritorio en WPF por PowerShell y lógica pura y testeable en casi todos los módulos, con más de **1.300 tests** en el runner nativo de Node.
+- Seguridad explícita: el chat con Claude Code corre con permisos amplios, por eso el código bloquea por defecto confirmar commits y hacer push, con una lista propia para sumar más límites.
+  `,
+    technologies: [
+      "Node.js",
+      "JavaScript",
+      "Claude Code",
+      "MCP",
+      "SSE",
+      "SQLite",
+      "PowerShell"
+    ],
+  },
   "Canela-Cakes-menu": {
     image: "/images/Canela.png",
     shortDescription: "Menú digital SPA con navegación fluida, microinteracciones y experiencia optimizada para cafeterías.",

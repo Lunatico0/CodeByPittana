@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 // Tests de la mezcla de proyectos privados (manuales) con los de GitHub.
 // Correr con: node --test src/lib/projectList.test.mjs  (o npm test)
 // Node 24 importa los .ts directo (type stripping), sin dependencias.
@@ -197,8 +198,33 @@ test("datos reales: controlCubiertas se muestra, primero entre los de GitHub", (
   assert.equal(GITHUB_ORDER[0], "controlCubiertas");
 });
 
+test("datos reales: LunaticAssist (Lunatic) se muestra desde su repo publico, segundo entre los de GitHub", () => {
+  assert.equal(GITHUB_WHITELIST.includes("LunaticAssist"), true);
+  assert.equal(GITHUB_ORDER[1], "LunaticAssist");
+  const details = extraProjectDetails.LunaticAssist;
+  assert.equal(details.name, "Lunatic");
+  assert.ok(details.shortDescription.length > 0);
+  assert.equal(details.description, "", "la tarjeta no repite la descripcion de GitHub");
+  assert.match(details.longDescription, /Claude Code/);
+  assert.match(details.longDescription, /MCP/);
+  assert.equal(details.image, "/images/lunatic.webp");
+  assert.ok(details.gallery.length >= 4 && details.gallery.length <= 8, "galeria de 4 a 8 capturas");
+  for (const shot of [{ src: details.image }, ...details.gallery]) {
+    assert.equal(existsSync(new URL(`../../public${shot.src}`, import.meta.url)), true, `falta ${shot.src}`);
+  }
+  const [card] = buildGithubCards([repo(7, "LunaticAssist", { description: "De GitHub" })], extraProjectDetails, GITHUB_WHITELIST, GITHUB_ORDER);
+  assert.equal(card.name, "Lunatic");
+  assert.equal(projectSlug(card), "LunaticAssist");
+  assert.equal(cardDescription(card), details.shortDescription);
+});
+
+test("datos reales: Lunatic se describe como asistente personal, sin datos de Vela1", () => {
+  const text = JSON.stringify(extraProjectDetails.LunaticAssist);
+  assert.doesNotMatch(text, /vela/i);
+});
+
 test("datos reales: sin em dash ni en dash en los textos", () => {
-  const text = JSON.stringify([privateProjects, extraProjectDetails.controlCubiertas]);
+  const text = JSON.stringify([privateProjects, extraProjectDetails.controlCubiertas, extraProjectDetails.LunaticAssist]);
   const dashes = new RegExp("[" + String.fromCharCode(0x2013, 0x2014) + "]");
   assert.equal(dashes.test(text), false);
 });

@@ -34,6 +34,8 @@ export interface ProjectCardData {
   shortDescription?: string;
   longDescription?: string;
   image?: string;
+  /** Capturas extra que se muestran como galería en el detalle. */
+  gallery?: { src: string; alt: string }[];
   technologies?: string[];
   languages_url?: string;
   languages?: GithubLanguages;

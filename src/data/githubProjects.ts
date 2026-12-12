@@ -1,9 +1,10 @@
 /**
  * Repos públicos de GitHub que se muestran en Proyectos, y su orden.
- * controlCubiertas es el repo de TireOps: se muestra con ese nombre (ver projectDetails).
+ * controlCubiertas es el repo de TireOps y LunaticAssist el de Lunatic: se muestran con esos nombres (ver projectDetails).
  */
 export const GITHUB_WHITELIST = [
   "controlCubiertas",
+  "LunaticAssist",
   "Artemisa",
   "QRStyle",
   "Canela-Cakes-menu",
@@ -15,6 +16,7 @@ export const GITHUB_WHITELIST = [
 
 export const GITHUB_ORDER = [
   "controlCubiertas",
+  "LunaticAssist",
   "Artemisa",
   "QRStyle",
   "Canela-Cakes-menu",

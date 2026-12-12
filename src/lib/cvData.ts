@@ -190,6 +190,14 @@ const CV_BASE_DATA = {
               "**TOTP 2FA**, **Passkeys**, cifrado AES-256-GCM de campos sensibles, push por FCM, updater propio firmado, CI en GitHub Actions con **629 tests** (Vitest) y backups nocturnos.",
             ],
           },
+          {
+            title: "Lunatic: asistente personal con IA",
+            meta: "Proyecto propio, uso diario · Node.js sin dependencias · Claude Code · MCP · SSE",
+            bullets: [
+              "Orquesta **varias sesiones de Claude Code a la vez**: las abre en cada proyecto, les manda pedidos y recibe sus respuestas por HTTP en un buzón durable, con detección de sesiones vivas y trabadas.",
+              "La IA pide **acciones tipadas** (plan del día, inbox, calendario, notas) que el servidor valida y aplica una por vez, cada una con su deshacer. Outlook y Teams entran por **MCP** en solo lectura, con salida de esquema JSON fijo, y el chat resiste cortes de red y cuotas con proveedores de respaldo. Más de **1.300 tests**.",
+            ],
+          },
         ],
       },
     ],
@@ -254,6 +262,14 @@ const CV_BASE_DATA = {
             bullets: [
               "Product I designed, built and run, in real daily use: personal and shared finances with a common fund, income-proportional contributions, automatic split and monthly close.",
               "**TOTP 2FA**, **Passkeys**, AES-256-GCM field encryption, FCM push, a self-hosted signed updater, CI on GitHub Actions with **629 tests** (Vitest), and nightly backups.",
+            ],
+          },
+          {
+            title: "Lunatic: personal AI assistant",
+            meta: "Personal project, daily use · Dependency-free Node.js · Claude Code · MCP · SSE",
+            bullets: [
+              "Orchestrates **several Claude Code sessions at once**: opens them in each project, sends them requests and receives their replies over HTTP into a durable inbox, with detection of live and stuck sessions.",
+              "The AI asks for **typed actions** (daily plan, inbox, calendar, notes) that the server validates and applies one at a time, each with its undo. Outlook and Teams come in through **MCP** read-only, with a fixed JSON schema output, and the chat survives network drops and quota limits through fallback providers. Over **1,300 tests**.",
             ],
           },
         ],
