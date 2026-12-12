@@ -3,9 +3,13 @@ import { SPALinks, pagesLinks } from "@data/navigation";
 import { ContactData } from '@data/contact';
 import Navigation from '@components/Footer/Navigation';
 import InfoCard from '@ui/InfoCard';
+import { formatMonthYear, resolveLastUpdated } from '@lib/lastUpdated';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const lastUpdated = formatMonthYear(
+    resolveLastUpdated(process.env.NEXT_PUBLIC_LAST_UPDATED, new Date().toISOString()),
+  );
 
   return (
     <footer
@@ -60,7 +64,7 @@ export default function Footer() {
             Hecho con dedicación desde Argentina 🇦🇷
           </p>
           <p className="mt-4 text-center text-xs text-text/50">
-            Última actualización: Nov 2026
+            Última actualización: {lastUpdated}
           </p>
         </div>
       </div>
