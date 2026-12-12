@@ -2,12 +2,14 @@
 
 import { FadeInSlideUpItem, StaggerContainer } from "@lib/animationPresets";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import ButtonSecondary from "@ui/ButtonSecondary";
 import ProjectCard from "./ProjectCard";
 import type { ProjectListClientProps } from "@typings/projectListClient";
 
 
 export default function ProjectListClient({ finalProjects, title, moreProjects, visivility = 'whileInView' }: ProjectListClientProps) {
+  const t = useTranslations("projects.ui");
 
   const animationProp = visivility === 'whileInView' ? 'whileInView' : 'animate';
 
@@ -47,7 +49,7 @@ export default function ProjectListClient({ finalProjects, title, moreProjects, 
           moreProjects &&
           <motion.div variants={FadeInSlideUpItem} className="my-3 md:mt-8 w-fit mx-auto">
             <ButtonSecondary as='link' href="/projects">
-              Ver Todos los Proyectos
+              {t("viewAll")}
             </ButtonSecondary>
           </motion.div>
         }

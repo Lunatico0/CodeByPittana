@@ -16,6 +16,7 @@ const ModalContext = createContext<ModalContextValue | undefined>(undefined);
 export function GlobalModalProvider({ children }: { children: ReactNode }) {
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const tCv = useTranslations("cv");
+  const tCert = useTranslations("certificates");
 
   const openModal = (type: ModalType) => setActiveModal(type);
   const closeModal = () => setActiveModal(null);
@@ -28,7 +29,7 @@ export function GlobalModalProvider({ children }: { children: ReactNode }) {
         <ModalBase
           isOpen={true}
           onClose={closeModal}
-          title="Certificados de Programación"
+          title={tCert("modalTitle")}
         >
           <CertificatesContent />
         </ModalBase>

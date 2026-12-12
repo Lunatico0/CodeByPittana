@@ -1,6 +1,6 @@
 "use client"
 
-import { CVData, CvSection } from '@/src/lib/cvData';
+import type { CVData } from '@/src/lib/cvData';
 import RoomRoundedIcon from '@mui/icons-material/RoomRounded';
 import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
@@ -13,27 +13,10 @@ import ButtonPrimary from '@ui/ButtonPrimary';
 
 // Interfaces (Mantenemos la definición de tipos consistente)
 
-interface RenderedCVData extends Omit<CVData, 'summary' | 'sections' | 'sidebar'> {
-  summary: string[];
-  sections: CvSection[];
-  sidebar: {
-    titles: { stack: string, education: string, methodologies: string };
-    stack: string[];
-    education: { title: string; subtitle: string }[];
-    methodologies: string[];
-  };
-  lang: 'es' | 'en';
-  layout: 'visual' | 'harvard';
-}
-
+// Los textos vienen traducidos en data (messages/{lang}.projects.json, namespace cvOnline).
 interface CvRendererProps {
-  data: RenderedCVData;
+  data: CVData;
 }
-
-const cvHeadline: Record<'es' | 'en', string> = {
-  es: "Full Stack Engineer: TypeScript (React / Next.js, NestJS / Node.js) y mobile offline-first en Flutter",
-  en: "Full Stack Engineer: TypeScript (React / Next.js, NestJS / Node.js) and offline-first mobile in Flutter",
-};
 
 
 const SidebarSection: React.FC<{ data: CvRendererProps['data'] }> = ({ data }) => (
@@ -46,12 +29,12 @@ const SidebarSection: React.FC<{ data: CvRendererProps['data'] }> = ({ data }) =
         Patricio Ángel Pittana
       </h1>
       <p className="text-lg font-semibold text-tertiary/80">
-        {cvHeadline[data.lang]}
+        {data.ui.headline}
       </p>
     </div>
 
     <h2 className="text-lg font-bold border-b border-primary/30 pb-1 uppercase">
-      {data.lang === 'es' ? 'Contacto' : 'Contact'}
+      {data.ui.contact}
     </h2>
     <ul className="space-y-2 text-sm">
       <li>
@@ -139,7 +122,7 @@ const MainContent: React.FC<{ data: CvRendererProps['data'] }> = ({ data }) => (
 
     <div>
       <h2 className="text-2xl font-bold border-b-2 border-accent pb-1 uppercase mb-4">
-        {data.lang === 'es' ? 'Resumen Profesional' : 'Professional Summary'}
+        {data.ui.summary}
       </h2>
       {data.summary.map((p, i) => (
         <div key={i} className="mb-3 text-text/85">
@@ -201,7 +184,7 @@ const CvRenderer: React.FC<CvRendererProps> = ({ data }) => {
         {!isVisual && (
           <header className="bg-tertiary/20 text-text p-6 text-center">
             <h1 className="text-3xl font-bold">{headerText}</h1>
-            <p className="text-lg">{cvHeadline[data.lang]}</p>
+            <p className="text-lg">{data.ui.headline}</p>
             <div className="flex gap-2 justify-center items-center text-xs mt-2 text-text/80 border-t border-text/20 pt-2">
               <a href={`mailto:${data.contact.email}`}>
                 Email
@@ -225,8 +208,8 @@ const CvRenderer: React.FC<CvRendererProps> = ({ data }) => {
         </div>
       </div>
       <div className='flex justify-end'>
-        <ButtonPrimary href={downloadURL} as='link'>
-          Descargar
+        <ButtonPrimary href={downloadURL} as='a'>
+          {data.ui.download}
         </ButtonPrimary>
       </div>
     </div>

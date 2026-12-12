@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import type { ProjectCardProps } from "@typings/projectCard";
 import Image from "next/image.js";
-import Link from "next/link.js";
+import { Link } from "@/src/i18n/navigation";
 import TechPill from "@ui/TechPill";
-import { cardDescription, getProjectLinks, projectSlug } from "@lib/projectList";
+import { SITE_LABEL_KEY, cardDescription, getProjectLinks, projectSlug } from "@lib/projectList";
 import PrivateRepoBadge from "./PrivateRepoBadge";
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -19,6 +20,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   languages,
   technologies
 }) => {
+  const t = useTranslations("projects.ui");
   const { repoUrl, showPrivateBadge, site } = getProjectLinks({ gitUrl, siteUrl, isPrivate });
   // Los repos públicos sin captura usan el logo; los privados sin imagen van solo con texto.
   const cardImage = image ?? (isPrivate ? null : '/favicon.svg');
@@ -64,7 +66,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </h3>
 
           <p className="text-text/80 text-sm">
-            {cardDescription({ shortDescription, description })}
+            {cardDescription({ shortDescription, description }, t("descriptionUnavailable"))}
           </p>
         </Link>
 
@@ -91,7 +93,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               rel="noopener noreferrer"
               className="text-sm text-accent hover:text-primary transition-colors"
             >
-              Ver en GitHub →
+              {t("viewOnGithub")}
             </a>
           )}
           {site && (
@@ -101,7 +103,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               rel="noopener noreferrer"
               className="text-sm text-accent hover:text-primary transition-colors"
             >
-              {site.label}
+              {t(SITE_LABEL_KEY[site.kind])}
             </a>
           )}
         </div>

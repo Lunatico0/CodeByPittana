@@ -1,17 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { useMessages, useTranslations } from "next-intl";
 import { FadeInSlideUpItem, StaggerContainer } from "@lib/animationPresets";
 import { extraProjectDetails } from "@data/projectDetails";
 import { privateProjects } from "@data/privateProjects";
 import { GITHUB_ORDER, GITHUB_WHITELIST } from "@data/githubProjects";
 import { buildGithubCards, loadProjectCards, projectSlug } from "@lib/projectList";
 import ButtonSecondary from "@ui/ButtonSecondary";
+import { localizeProject, type ProjectItems } from "@lib/projectI18n";
 import ProjectCard from "./ProjectCard";
 import type { GithubRepo, ProjectCardData } from "@typings/project";
 
 interface ProjectsProps {
+  /** Obsoleto: el título sale de messages (projects.ui) según `limit`. */
   title?: string;
   moreProjects?: boolean;
   animate?: boolean;
@@ -19,13 +22,18 @@ interface ProjectsProps {
 }
 
 export default function Projects({
-  title = "Proyectos destacados",
   moreProjects = false,
   animate = false,
   limit = 8,
 }: ProjectsProps) {
-  const [projects, setProjects] = useState<ProjectCardData[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const t = useTranslations("projects.ui");
+  const messages = useMessages() as { projects?: { items?: ProjectItems } };
+  const items = messages.projects?.items;
+  const [rawProjects, setRawProjects] = useState<ProjectCardData[]>([]);
+  const [failed, setFailed] = useState(false);
+  const title = limit === 0 ? t("allTitle") : t("featuredTitle");
+  const projects = useMemo(() => rawProjects.map((p) => localizeProject(p, items)), [rawProjects, items]);
+  const error = failed ? t("loadError") : null;
 
   useEffect(() => {
     async function loadGithubProjects(): Promise<ProjectCardData[]> {
@@ -33,8 +41,7 @@ export default function Projects({
       const res = await fetch(endpoint);
 
       if (!res.ok) {
-        const errorData: { error?: string } = await res.json().catch(() => ({}));
-        throw new Error(errorData.error ?? "Error desconocido");
+        throw new Error(`GitHub projects request failed: ${res.status}`);
       }
 
       const data: GithubRepo[] = await res.json();
@@ -49,8 +56,8 @@ export default function Projects({
     async function loadProjects(): Promise<void> {
       // Los privados se muestran siempre, aunque falle la API de GitHub.
       const result = await loadProjectCards(privateProjects, loadGithubProjects, limit);
-      setProjects(result.projects);
-      setError(result.error ? `Error al cargar proyectos de GitHub: ${result.error}` : null);
+      setRawProjects(result.projects);
+      setFailed(Boolean(result.error));
     }
 
     void loadProjects();
@@ -93,7 +100,7 @@ export default function Projects({
         {moreProjects && limit > 0 && (
           <motion.div variants={FadeInSlideUpItem} className="my-3 md:mt-8 w-fit mx-auto">
             <ButtonSecondary as="link" href="/projects">
-              Ver todos los proyectos
+              {t("viewAll")}
             </ButtonSecondary>
           </motion.div>
         )}

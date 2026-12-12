@@ -1,0 +1,190 @@
+{
+  "projects": {
+    "ui": {
+      "featuredTitle": "Featured projects",
+      "allTitle": "All projects",
+      "viewAll": "View all projects",
+      "privateRepo": "Private repository",
+      "viewOnGithub": "View on GitHub →",
+      "visitSite": "Visit site →",
+      "tryDemo": "Try the demo →",
+      "addToDiscord": "Add to Discord →",
+      "noDescription": "No description",
+      "descriptionUnavailable": "Description not available.",
+      "loadError": "Could not load the GitHub projects.",
+      "galleryLabel": "Screenshots of {name}",
+      "carousel": {
+        "region": "carousel",
+        "slide": "slide",
+        "slideOf": "{index} of {count}",
+        "previous": "Previous image",
+        "next": "Next image",
+        "choose": "Choose an image",
+        "goTo": "Go to image {index}",
+        "status": "Image {index} of {count}: {alt}"
+      }
+    },
+    "items": {
+      "vela1": {
+        "shortDescription": "Full Stack Engineer (Contractor) at Vela1, a SaaS platform for merchants: VelaHair, a customer app for salons; VelaGo, an offline-first mobile point of sale; and the Merchant Portal (Business Platform), a web panel for merchants.",
+        "longDescription": "Vela1 is a SaaS platform for merchants: point of sale, e-commerce and salon management. I have worked there as a **Full Stack Engineer (Contractor)** since February 2026, across three product lines. The code belongs to the company, so the repository is private.\n\n### VelaHair: customer app for salons (since August 2026)\n- Led discovery and design (research, screen design, clickable v1 and v2 prototypes) and, since October, I have been building the app in **Flutter, Bloc and Drift**.\n- A single app that brings every salon together, each with its own branding thanks to runtime theming.\n- Invitations through deep links and QR codes, phone and code sign-in, bookings with time holds and a deposit paid inside the app, rewards and referrals, a read-only offline mode, and EN/ES/KO.\n- **NestJS and MongoDB** backend: a cross-salon identity model documented as an ADR, rate limiting on code sign-in, and concurrency and authorization fixes pinned down with e2e tests.\n\n### VelaGo: mobile point of sale (since March 2026)\n- Flutter, Bloc, GoRouter and Drift.\n- Researched and proposed the local storage and sync architecture, then built it: SQLite with Drift, a **durable outbox** so charged sales survive network loss, versioned migrations, and a sync engine with dependency ordering and incremental pull.\n- Built card terminal payments (split payments, tips, batch settlement, refunds and exchanges) and cross-terminal locking of held orders.\n- Proposed and designed the UI redesign. I am the main developer of the app.\n\n### Merchant Portal (Business Platform) and storefront (February to July 2026)\n- Built merchant web apps in **React 19 and Next.js 15**: store settings (hours, users with 2FA setup, customer groups), storefront checkout, and an editor for receipts, kitchen order tickets and a KDS board with live preview."
+      },
+      "verok": {
+        "shortDescription": "My own personal and shared finance product, in production and in daily use: a common fund, income-proportional contributions, monthly close, and security with 2FA and Passkeys.",
+        "longDescription": "A product I designed, built and run, **in production and in daily use**. Built with **Next.js 16, React 19 and TypeScript**, **MongoDB Atlas** with Mongoose, Tailwind CSS 4 and Vercel. The repository is private.\n\n### What it does\n- Personal and shared finances: a common fund with contributions proportional to each member's income, automatic splitting, monthly close, a balance timeline, recurring transactions, savings goals and CSV import.\n- Groups with admin and member roles, last-admin protection, and single-use invitation codes that expire after 7 days.\n\n### Security\n- JWT in HTTP-only cookies, **TOTP 2FA**, **Passkeys / WebAuthn**, Google sign-in, and account recovery and deletion.\n- **AES-256-GCM** encryption of sensitive fields at rest, rate limiting and an access audit log.\n\n### Android and operations\n- Android app with **Capacitor**: push notifications through Firebase Cloud Messaging, biometric lock and a custom updater (a versioned manifest with SHA-256 and download links signed for 10 minutes).\n- **CI on GitHub Actions** (lint, typecheck and tests) with 629 Vitest tests, nightly MongoDB backups through a scheduled workflow, Sentry monitoring, a changelog and a decision log."
+      },
+      "controlCubiertas": {
+        "shortDescription": "TireOps: multi-tenant SaaS for fleet tire management, in production. A Windows desktop app in Electron and a web app on the same backend (Node.js, Express, MongoDB). Sole developer.",
+        "longDescription": "Tire management software for workshops and transport companies, which I build as a **freelancer for TMBC** since May 2025. It is **in production** and I keep shipping fixes and features. I am the sole developer of the whole product: backend, Electron desktop app and two React web apps.\n\nIt started as **controlCubiertas**, a desktop app for a single client, and evolved into a SaaS in this same repository.\n\n### What I built\n- **Multi-tenant SaaS** with one MongoDB database per company: a control plane (tenants and users) and a data plane where each request resolves its tenant's connection from the signed JWT, revalidated against the control plane on every call.\n- Authentication with short-lived access tokens and refresh tokens, and per-role permissions (**RBAC**).\n- Backend in **Node.js and Express** with Mongoose, Zod validation and Swagger documentation, deployed as a serverless function on Vercel over **MongoDB Atlas**.\n- **Electron** app with automatic updates from GitHub Releases, printed receipts per movement with sequential numbering reserved in the backend, fleet and tire wear reports, and error monitoring with Sentry.\n- Auditable history: every movement can be corrected or undone, and the correction is recorded next to the original instead of overwriting it."
+      },
+      "LunaticAssist": {
+        "shortDescription": "My personal AI assistant: it runs several Claude Code sessions at once, the AI asks for typed actions that the app validates and applies with undo, and it connects to Outlook and Teams over MCP. Dependency-free Node.",
+        "longDescription": "A personal assistant that I designed and built to organize my day as a developer, and that I use every day. It runs **only on my machine** (a Node server on 127.0.0.1 with a web interface) and is built with **Node.js and vanilla JavaScript, with no npm dependencies**. The most interesting part is how it integrates AI: it is not a loose chat but an app that **orchestrates agents** and controls what the AI can touch.\n\n### AI integration\n- **Several Claude Code sessions at once.** It opens interactive sessions in each project's folder, sends them requests and receives their replies **over HTTP** into a durable inbox. It detects which ones are alive (pid and process start time), computes their state (working, replied, needs you, idle) and warns when one is **stuck** waiting for a permission.\n- **Typed actions with undo.** The AI never edits a file: it ends its reply with action blocks (17 types: daily plan, inbox, personal calendar, notes, follow-ups, opening a session). The server **validates** each one, applies them one at a time and returns the inverse action, so every action can be undone from the interface.\n- **Outlook and Teams over MCP, read-only.** The syncs launch Claude Code in restricted mode with the Microsoft 365 MCP connectors and a **fixed JSON schema output**. The server validates the result and only then replaces the previous file; if anything fails validation, the old one is kept.\n- **Chat with summaries.** Every reply starts with a summary line written in the same turn (no second model call). The desktop widget shows only that line, so I can understand it at a glance in the middle of a meeting.\n- **Reminders and follow-ups.** \"Let me know if they don't reply in two hours\" creates a follow-up that closes itself when the message arrives and, if it expires, shows up as a card. Everything runs on the local clock and costs **zero tokens**.\n- **Providers with fallback.** Claude Code or any OpenAI-compatible service (Ollama, LM Studio, OpenRouter). If one runs out of quota or credit, or the network drops, the chat moves on to the next.\n\n### Resilience\n- Atomic writes of the data files and validation of each one before replacing it.\n- A chat process that **restarts itself with growing backoff**, resumes the same conversation and offers \"Repair and retry\" if one got stuck.\n- Classification of each provider's failures (quota, rate limit with wait, billing, authentication, network down) to decide whether to skip it, mark it exhausted or stop.\n- Requests to sessions survive an outage: the HTTP inbox keeps them even if the process that asked has already finished.\n\n### Technical details\n- Own HTTP server with **live events (SSE)** to the interface, only on 127.0.0.1 and with an origin check on every non-GET request.\n- Detection of Teams and Outlook updates without polling any cloud: read-only reading of the Windows notifications database with **node:sqlite** and **UI Automation**.\n- Desktop widget in WPF through PowerShell, and pure, testable logic in almost every module, with more than **1,300 tests** on Node's native runner.\n- Explicit security: the chat with Claude Code runs with broad permissions, so the code blocks committing and pushing by default, with its own list to add more limits.",
+        "gallery": [
+          "Lunatic: Today screen with the assistant chat, the sessions, the agenda and the plan for the day",
+          "Lunatic: the assistant summarizes a session's fix and shows the replies that came in from other sessions",
+          "Lunatic: Claude Code sessions, one of them waiting for a decision",
+          "Lunatic: the day's commits and touched files in a session",
+          "Lunatic: weekly calendar with the meetings",
+          "Lunatic: viewer for the files that the sessions generate",
+          "Lunatic: AI model setting per type of work",
+          "Lunatic: usage and limits for the week"
+        ]
+      },
+      "Canela-Cakes-menu": {
+        "shortDescription": "Digital menu as a SPA with smooth navigation, microinteractions and an experience optimized for cafes.",
+        "longDescription": "A Single Page Application reachable by QR code, designed for smooth, clear navigation on mobile devices.\n\n### What I built\n- UI in **Astro + TS** with a focus on performance.\n- A navigation system synced with scroll using Intersection Observer.\n- Microinteractions and dynamic sections to improve the experience.\n- A simple, lightweight design that is easy to maintain.\n\n### What this project shows\n- Command of UX for mobile interfaces.\n- Implementation of intuitive microinteractions.\n- Ability to build fast, user-centered SPAs."
+      },
+      "QRStyle": {
+        "shortDescription": "Visual QR generator with advanced customization: colors, shapes, gradients, logos and SVG export.",
+        "longDescription": "A visual tool for creating styled QR codes, with real-time preview and granular control over the design.\n\n### What I built\n- **React** UI with multiple layers of state and visual controls.\n- Custom logic for rendering and exporting **SVG**.\n- Full customization: colors, gradients, borders, logos, patterns.\n- A simple but flexible UX, made for non-technical users.\n\n### What this project shows\n- Skill at building **interactive, visual interfaces**.\n- Command of dynamic rendering logic and SVG manipulation.\n- Product-oriented thinking and attention to user experience."
+      },
+      "Artemisa": {
+        "shortDescription": "Complete MERN e-commerce with MercadoPago payments and a simple ERP to manage products and stock.",
+        "longDescription": "My first large project: a full-stack platform with a public store and an admin panel to manage products, stock, sales and quotes, with a catalog of about 350 products.\n\n### What I built\n- **React + TS** frontend with scalable components and complex forms.\n- REST API in **Node.js and Express** with **MongoDB**, **JWT** authentication and image handling.\n- **MercadoPago** payments integration.\n- A simple ERP: product and stock management, quotes and dashboards in the admin panel.\n\n### What this project shows\n- Real experience building **complete products** (UI + logic + payments).\n- Solid frontend and backend integration on the **MERN** stack.\n- Inventory handling, complex state and administrative flows."
+      },
+      "DobleL": {
+        "shortDescription": "Modern landing page for an architecture studio, designed with a focus on branding, performance and a clear visual structure.",
+        "longDescription": "A corporate site built for an architecture studio, focused on conveying a professional identity through a clean visual structure and subtle animations.\n\n### What I built\n- Responsive landing page with dynamic sections and a modular design.\n- Layout with a clear visual hierarchy and reusable components.\n- Lightweight animations and microtransitions to improve the experience.\n- Load time optimization and overall page performance.\n\n### What this project shows\n- Ability to create **clear, modern, brand-oriented interfaces**.\n- Command of UI/UX design applied to real commercial projects.\n- Good handling of layouts, typography and visual composition."
+      },
+      "CodeByPittana": {
+        "shortDescription": "Repository of my personal portfolio, designed to present my experience, projects and professional story as a Full Stack Engineer.",
+        "longDescription": "A portfolio built to communicate technical skills, experience and featured projects, with a modern design centered on clarity and structure.\n\n### What I built\n- A complete portfolio architecture with dynamic sections and content loaded from data files.\n- Integration with the GitHub API to show projects in real time.\n- A reusable component system and consistent theming.\n- Smooth animations and a cohesive visual design, aimed at highlighting the content.\n\n### What this project shows\n- Command of **frontend architecture** for highly structured sites.\n- Ability to integrate external data (GitHub API).\n- A focus on technical presentation and professional experience."
+      },
+      "Artemisa-Landing": {
+        "shortDescription": "Promotional landing page built to accompany the launch of the Artemisa e-commerce, focused on visual clarity and conversion.",
+        "longDescription": "A promotional page designed to present the products and the value of the Artemisa e-commerce, focused on clear visual communication and fast loading.\n\n### What I built\n- Responsive landing page with a structure designed for conversion.\n- Informative sections with images and dynamic content.\n- Visual design aligned with the branding of the main project.\n- Basic performance and accessibility optimizations.\n\n### What this project shows\n- Ability to create **clean, fast, product-oriented interfaces**.\n- Good handling of layouts and visual communication.\n- Experience building commercial pages within a larger ecosystem."
+      },
+      "discordBot-Musicologo": {
+        "shortDescription": "Modular Discord bot with dynamic commands, real-time event handling and external API consumption.",
+        "longDescription": "A bot designed for Discord communities with music, utility and administration features, built with a modular architecture and asynchronous event handling.\n\n### What I built\n- A system of **dynamic commands** loaded automatically from modules.\n- Integration with external APIs for music playback and utilities.\n- Real-time event handling with Discord.js (interactions, buttons, queues).\n- A modular, extensible architecture ready for new features.\n\n### What this project shows\n- Command of **asynchronous logic** and real-time event handling.\n- Experience integrating APIs and building backend tools.\n- Ability to structure Node.js projects clearly and in a scalable way."
+      }
+    }
+  },
+  "cvOnline": {
+    "ui": {
+      "contact": "Contact",
+      "summary": "Professional Summary",
+      "download": "Download",
+      "headline": "Full Stack Engineer: TypeScript (React / Next.js, NestJS / Node.js) and offline-first mobile in Flutter",
+      "location": "Paraná, Entre Ríos, Argentina (remote)"
+    },
+    "sidebarTitles": {
+      "stack": "Technical Stack",
+      "education": "Education",
+      "languages": "Languages"
+    },
+    "education": [
+      {
+        "title": "Full Stack Developer",
+        "subtitle": "CoderHouse (2023 to 2025, top 10%)"
+      },
+      {
+        "title": "Electronic Engineering (incomplete)",
+        "subtitle": "UTN, 2018 to 2023 (through 3rd year)"
+      }
+    ],
+    "languages": [
+      "Spanish: native",
+      "English: B2"
+    ],
+    "summary": [
+      "**Full Stack Engineer** working across the whole product: **React and Next.js** on the web, **NestJS and Express with MongoDB** on the backend, and **Flutter** on mobile. At **Vela1** I joined on frontend work, and today I ship backend services and two Flutter apps: a mobile point of sale for merchants and a customer app for salons.",
+      "My differentiator is **offline-first mobile**: I researched, proposed and built the local persistence and sync layer of a Flutter point of sale (**SQLite via Drift**, a durable outbox, versioned schema migrations, conflict handling).",
+      "I care about correctness where money and identity are involved: idempotent charges, atomic balance updates, race conditions between devices, RBAC and multi-tenant isolation. I work test-first (**TDD**) and spec-first (**SDD**), with AI-assisted development (**Claude Code** with SDD, subagents, a model per phase and blind double review): I review the diffs, run the tests of each change before every commit and the full suite before every push."
+    ],
+    "sections": [
+      {
+        "title": "Professional Experience",
+        "items": [
+          {
+            "title": "Full Stack Engineer, Vela1 (Contractor)",
+            "meta": "Feb 2026 to Present · Remote",
+            "description": "Vela1 is a SaaS platform for merchants (point of sale, e-commerce, salon management). I work across three product lines."
+          },
+          {
+            "title": "VelaHair: salon customer app (Flutter, Bloc, Drift)",
+            "meta": "Aug 2026 to Present · My main focus",
+            "bullets": [
+              "Led discovery and design (research, screen design, clickable v1 and v2 prototypes), then built the app: per-salon theming, invitations through deep links and QR codes, bookings with time holds and deposits, rewards and referrals, offline cache, EN/ES/KO.",
+              "Built what the app needs on the VelaStudio platform: a **NestJS and MongoDB** backend (cross-salon identity model documented as an ADR, access code rate limiting, concurrency and authorization fixes pinned down by e2e tests) and the web pages that open the app."
+            ]
+          },
+          {
+            "title": "VelaGo: mobile point of sale (Flutter, Bloc, Drift)",
+            "meta": "Mar 2026 to Present",
+            "bullets": [
+              "Researched and proposed the local storage and sync architecture, then built it: **SQLite via Drift**, a **durable outbox** so charged sales survive network loss, migrations up to v8, and a sync engine with rejection parking, dependency ordering and incremental pull.",
+              "Built card terminal payments (split payments, tips, refunds, batch settlement), returns and exchanges, and cross-terminal locking of held orders.",
+              "Proposed and designed the app's UI redesign. Main developer of the app."
+            ]
+          },
+          {
+            "title": "Merchant Portal (Business Platform) and storefront",
+            "meta": "Feb 2026 to Jul 2026",
+            "bullets": [
+              "Built merchant web apps in **React 19 and Next.js 15**: store settings, checkout, and a ticket and KDS editor with live preview."
+            ]
+          },
+          {
+            "title": "Full Stack Developer, TireOps / TMBC (Freelance)",
+            "meta": "May 2025 to Present · Remote · In production",
+            "description": "Fleet tire management software. Sole developer of the whole product: Node.js backend, Electron desktop app and React web apps.",
+            "bullets": [
+              "Turned a desktop app into a **multi-tenant SaaS** with one database per company, the tenant resolved from the signed JWT on every request and per-role permissions (**RBAC**), on **MongoDB Atlas**.",
+              "Shipped an auto-updating **Electron** app with printed receipts, wear reports and an auditable, correctable movement history."
+            ]
+          },
+          {
+            "title": "Full Stack Developer, Artemisa (Freelance)",
+            "meta": "Sep 2024 to May 2025 · Remote",
+            "bullets": [
+              "Built my first large project: a complete **MERN** e-commerce with **MercadoPago** payments and a simple ERP to manage products and stock (about 350 products)."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Projects",
+        "items": [
+          {
+            "title": "Verōk: shared finance platform",
+            "meta": "Personal product in production · Next.js 16 · React 19 · MongoDB Atlas · Capacitor (Android)",
+            "bullets": [
+              "Designed, built and run a product in real daily use: personal and shared finances with a common fund, income-proportional contributions, automatic splitting and monthly close.",
+              "**TOTP 2FA**, **Passkeys**, AES-256-GCM encryption of sensitive fields, FCM push, a signed custom updater, CI on GitHub Actions with **629 tests** (Vitest) and nightly backups."
+            ]
+          },
+          {
+            "title": "Lunatic: personal AI assistant",
+            "meta": "Personal project, daily use · Dependency-free Node.js · Claude Code · MCP · SSE",
+            "bullets": [
+              "Built an orchestrator for **several Claude Code sessions at once**: it opens them in each project, sends them requests and receives their replies over HTTP into a durable inbox, with detection of live and stuck sessions.",
+              "The AI asks for **typed actions** (daily plan, inbox, calendar, notes) that the server validates and applies one at a time, each with its own undo. Outlook and Teams come in through **MCP** read-only, with a fixed JSON schema output, and the chat survives network drops and quota limits through fallback providers. Over **1,300 tests**."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

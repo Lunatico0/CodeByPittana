@@ -199,7 +199,7 @@ function ProjectImage({ project, texts }: { project: OgProject; texts: OgTexts }
             paddingRight: hasShot ? 40 : 0,
           }}
         >
-          <div style={{ fontSize: 26, color: C.gray }}>{texts.project} · Patricio Pittana</div>
+          <div style={{ fontSize: 26, color: C.gray }}>{`${texts.project} · Patricio Pittana`}</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: nameSize, fontWeight: 700, lineHeight: 1.05, ...gradientText }}>{project.name}</div>
             <div style={{ fontSize: 32, marginTop: 18, lineHeight: 1.25 }}>{project.summary}</div>

@@ -2,22 +2,25 @@ import ButtonSecondary from '@ui/ButtonSecondary';
 import { ContactData } from '@data/contact';
 import { useGlobalModal } from "@context/GlobalModalContext";
 import { techIcons } from '@icons/techIcons';
+import { useTranslations } from 'next-intl';
 
 const ContactInfoCard: React.FC = () => {
   const { openModal } = useGlobalModal();
+  const t = useTranslations('contact');
+  const tCv = useTranslations('cv');
   const key = 'diploma';
   const Icon = techIcons[key];
 
   return (
     <div className="flex flex-col justify-center">
       <h2 className="text-3xl md:text-4xl font-extrabold text-primary mb-4 leading-tight">
-        {ContactData.heading}
+        {t('heading')}
       </h2>
       <h3 className="text-xl md:text-2xl font-semibold text-accent mb-6">
-        {ContactData.subheading}
+        {t('subheading')}
       </h3>
       <p className="text-text/70 mb-8 max-w-md">
-        {ContactData.paragraph}
+        {t('paragraph')}
       </p>
 
       {/* Links Sociales */}
@@ -49,7 +52,7 @@ const ContactInfoCard: React.FC = () => {
             <div className='text-tertiary'>
               {Icon && Icon}
             </div>
-            Descargar CV
+            {tCv('button')}
           </ButtonSecondary>
         </div>
       </div>

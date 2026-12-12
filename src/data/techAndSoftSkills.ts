@@ -1,20 +1,31 @@
-import { TechAndSoftSkillsData } from "@typings/skill"
+// Una pastilla es el nombre de una tecnología (igual en todos los idiomas) o un objeto con la clave de messages
+// (skills.pills.<key>) y, si tiene, la clave de su ícono en techIcons.
+export type SkillPillData = string | { key: string; icon?: string };
 
-export const techAndSoftSkills: TechAndSoftSkillsData = [
+// El título es fijo si no cambia de idioma; si falta, se lee de messages (skills.categories.<id>).
+export interface SkillStackData {
+  id: string;
+  title?: string;
+  pills: SkillPillData[];
+}
+
+export const techAndSoftSkills: SkillStackData[] = [
   {
+    id: "frontend",
     title: "Frontend",
     pills: ["React.js", "Next.js", "TypeScript", "JavaScript", "TailwindCSS", "Vite", "Zustand", "Material UI", "Astro", "Bootstrap", "Motion"],
   },
   {
+    id: "backend",
     title: "Backend",
     pills: ["Nest.js", "Node.js", "Express", "TypeScript", "MongoDB", "Mongoose", "REST APIs", "Zod", "Swagger", "Handlebars", "NodeMailer"],
   },
   {
-    title: "Mobile y escritorio",
+    id: "mobile",
     pills: ["Flutter", "Dart", "Bloc", "GoRouter", "Drift (SQLite)", "Offline-first", "FCM", "Capacitor (Android)", "Electron.js"],
   },
   {
-    title: "Seguridad, pagos y calidad",
+    id: "security",
     pills: [
       "JWT",
       "TOTP 2FA",
@@ -23,7 +34,7 @@ export const techAndSoftSkills: TechAndSoftSkillsData = [
       "Multi-tenant",
       "Rate limiting",
       "MercadoPago",
-      "Pagos con terminal",
+      { key: "terminalPayments" },
       "TDD",
       "SDD (spec-driven development)",
       "Jest",
@@ -35,13 +46,13 @@ export const techAndSoftSkills: TechAndSoftSkillsData = [
     ],
   },
   {
-    title: "Habilidades Interpersonales",
+    id: "soft",
     pills: [
-      "Resolución de Problemas",
-      "Comunicación Efectiva",
-      "Trabajo en Equipo",
-      "Autonomía",
-      "Atención al Detalle",
-    ]
-  }
-]
+      { key: "problemSolving", icon: "resolucióndeproblemas" },
+      { key: "communication", icon: "comunicaciónefectiva" },
+      { key: "teamwork", icon: "trabajoenequipo" },
+      { key: "autonomy", icon: "autonomía" },
+      { key: "detail", icon: "atenciónaldetalle" },
+    ],
+  },
+];

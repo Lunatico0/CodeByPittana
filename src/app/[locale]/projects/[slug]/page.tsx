@@ -1,5 +1,5 @@
 import ReactMarkdown from "react-markdown";
-import { getProjectLinks } from "@lib/projectList";
+import { SITE_LABEL_KEY, getProjectLinks } from "@lib/projectList";
 import { getProject } from "@lib/getProject";
 import { projectMetadata } from "@lib/seo";
 import Image from "next/image";
@@ -19,14 +19,15 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { locale: rawLocale, slug } = await params;
   const locale = getSeoLang(rawLocale);
   const t = await getTranslations({ locale, namespace: "meta" });
-  return projectMetadata(await getProject(slug), locale, t("projectNotFound", { author: seoConfig.author }));
+  return projectMetadata(await getProject(slug, locale), locale, t("projectNotFound", { author: seoConfig.author }));
 }
 
 export default async function ProjectDetail(props: ProjectPageProps) {
   const { locale, slug } = await props.params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "errors" });
-  const project = await getProject(slug);
+  const ui = await getTranslations({ locale, namespace: "projects.ui" });
+  const project = await getProject(slug, locale);
 
   if (!project) {
     return <div className="p-8 text-center text-red-400">{t("projectNotFound")}</div>;
@@ -36,8 +37,8 @@ export default async function ProjectDetail(props: ProjectPageProps) {
     ...project,
     // Los repos públicos sin captura usan el logo; los privados sin imagen van solo con texto.
     image: project.image ?? (project.isPrivate ? undefined : "/favicon.svg"),
-    shortDescription: project.shortDescription || project.description || "Sin descripción",
-    longDescription: project.longDescription || project.description || "Sin descripción",
+    shortDescription: project.shortDescription || project.description || ui("noDescription"),
+    longDescription: project.longDescription || project.description || ui("noDescription"),
     technologies: project.technologies ?? [],
   };
 
@@ -90,7 +91,7 @@ export default async function ProjectDetail(props: ProjectPageProps) {
 
       {/* Galería */}
       {fullProject.gallery && fullProject.gallery.length > 0 && (
-        <Carousel images={fullProject.gallery} label={`Capturas de ${fullProject.name}`} />
+        <Carousel images={fullProject.gallery} label={ui("galleryLabel", { name: fullProject.name })} />
       )}
 
       {/* Links */}
@@ -103,7 +104,7 @@ export default async function ProjectDetail(props: ProjectPageProps) {
             rel="noopener noreferrer"
             className="text-accent hover:text-primary transition-colors"
           >
-            Ver en GitHub →
+            {ui("viewOnGithub")}
           </a>
         )}
         {site && (
@@ -113,7 +114,7 @@ export default async function ProjectDetail(props: ProjectPageProps) {
             rel="noopener noreferrer"
             className="text-accent hover:text-primary transition-colors"
           >
-            {site.label}
+            {ui(SITE_LABEL_KEY[site.kind])}
           </a>
         )}
       </div>

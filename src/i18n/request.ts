@@ -1,13 +1,21 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
+import { deepMerge } from "./mergeMessages";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 
+  // Los textos del sitio viven en messages/{locale}.json y los de proyectos y CV online en
+  // messages/{locale}.projects.json (namespaces "projects" y "cvOnline"): se mezclan en un solo árbol.
+  const [base, projects] = await Promise.all([
+    import(`../../messages/${locale}.json`),
+    import(`../../messages/${locale}.projects.json`),
+  ]);
+
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    messages: deepMerge(base.default, projects.default),
   };
 });

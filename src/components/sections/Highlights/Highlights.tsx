@@ -1,12 +1,14 @@
 'use client'
 
 import React from 'react';
-import { HighlightsProps } from '@typings/highlight';
+import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { FadeInSlideUpItem, StaggerContainer } from "@lib/animationPresets";
 import CardWithIcon from '@ui/CardWithIcon';
+import { HighlightsData } from '@data/highlights';
 
-const Highlights = ({ highlights }: HighlightsProps) => {
+const Highlights = () => {
+  const t = useTranslations('highlights');
 
   return (
     <section id='highlights' className="w-full mx-auto p-6 rounded-2xl bg-secondary/30 shadow-2xl scroll-mt-24 md:scroll-mt-28">
@@ -22,19 +24,25 @@ const Highlights = ({ highlights }: HighlightsProps) => {
           variants={FadeInSlideUpItem}
           className='text-center pb-4 font-semibold py-2 text-base md:text-2xl text-balance'
         >
-          Mi Proceso de Trabajo
+          {t('title')}
         </motion.h2>
 
         <div className='grid grid-cols-1 gap-8 md:grid-cols-3'>
           {
-            highlights.map((item, index) => {
+            HighlightsData.map(({ id, Icon }, index) => {
               const counter = index + 1;
               return (
                 <motion.div
-                  key={item.title || index}
+                  key={id}
                   variants={FadeInSlideUpItem}
                 >
-                  <CardWithIcon {...item} index={counter} className='h-full' />
+                  <CardWithIcon
+                    Icon={Icon}
+                    title={t(`items.${id}.title`)}
+                    paragraph={t(`items.${id}.paragraph`)}
+                    index={counter}
+                    className='h-full'
+                  />
                 </motion.div>
               )
             })

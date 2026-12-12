@@ -76,5 +76,215 @@
     "notFoundBody": "La página que buscás no existe o cambió de lugar.",
     "backHome": "Volver al inicio",
     "projectNotFound": "Proyecto no encontrado"
+  },
+  "hero": {
+    "paragraph": "Construyo productos de punta a punta con **TypeScript**: **React y Next.js** en la web, **NestJS y Node.js con MongoDB** en el backend, y apps mobile **offline-first en Flutter**. Hoy trabajo en **Vela1**, donde desarrollo una plataforma SaaS para comercios (punto de venta mobile, backend y panel web) y una app de clientes para salones.",
+    "ctaLabel": "Contactame",
+    "secondaryCta": "Ver proyectos",
+    "availability": "Disponible para roles full stack remotos"
+  },
+  "about": {
+    "heading": "Sobre mí.",
+    "paragraphs": {
+      "1": "Soy **Full Stack Engineer** y trabajo con **TypeScript** en todo el producto: **React y Next.js** en la web, **NestJS y Express con MongoDB** en el backend, y **Flutter** en mobile. En **Vela1** entré con trabajo de frontend y hoy desarrollo servicios de backend y dos apps en Flutter: **VelaGo**, un punto de venta mobile para comercios, y **VelaHair**, una app de clientes para salones que construyo desde el discovery y el diseño.",
+      "2": "Mi diferencial es el **mobile offline-first**: investigué, propuse y construí la capa de persistencia local y sincronización del punto de venta (**SQLite con Drift**, un outbox durable, migraciones versionadas y manejo de conflictos), para que una venta cobrada sobreviva a una caída de red o a un reinicio de la app.",
+      "3": "Por fuera de Vela1 desarrollo **TireOps**, un SaaS multi-tenant de gestión de cubiertas para flotas, en producción, del que soy el único desarrollador; y **Verōk**, mi producto propio de finanzas personales y compartidas, en producción y con uso diario.",
+      "4": "Me importa la exactitud donde hay dinero e identidad de por medio: cobros idempotentes, saldos actualizados de forma atómica, concurrencia entre dispositivos, sesiones, rate limiting, RBAC y aislamiento multi-tenant. Trabajo con **TDD** y **SDD** (spec-driven development), y con desarrollo asistido por IA (**Claude Code**): yo decido y la herramienta ejecuta.",
+      "5": "En mi trabajo valoro cuatro principios que guían cómo diseño y mantengo sistemas:"
+    },
+    "pillars": {
+      "arch": {
+        "title": "Arquitectura",
+        "description": "Sistemas pensados desde la estructura: offline-first, multi-tenant y con las decisiones escritas en ADRs y design docs."
+      },
+      "org": {
+        "title": "Testing",
+        "description": "Especificación antes del código (SDD) y test antes del fix (TDD), con tests automatizados en frontend, backend y mobile."
+      },
+      "perf": {
+        "title": "Exactitud",
+        "description": "Pagos, saldos y sesiones que resisten la concurrencia: cobros idempotentes, operaciones atómicas y permisos por rol."
+      },
+      "bp": {
+        "title": "Buenas prácticas",
+        "description": "Tipado fuerte, código predecible y CI en GitHub Actions que corre lint, typecheck y tests."
+      }
+    },
+    "workStyleTitle": "Mi forma de trabajar",
+    "workStyle": {
+      "1": "Ownership de punta a punta: del discovery y el diseño al deploy y el mantenimiento.",
+      "2": "Desarrollo asistido por IA con Claude Code: SDD, subagentes, modelo por fase y revisión doble a ciegas.",
+      "3": "Reviso los diffs, corro los tests de cada cambio antes de cada commit y la suite completa antes de cada push.",
+      "4": "Comunicación clara y criterio técnico fundamentado."
+    },
+    "cta": {
+      "title": "¿Te gustaría que trabajemos juntos?",
+      "text": "Si tienes un proyecto o una idea, ¡hablemos y veamos cómo podemos hacerlo realidad!",
+      "contact": "Contáctame"
+    }
+  },
+  "experience": {
+    "titles": {
+      "work": "Experiencia Laboral",
+      "education": "Educación",
+      "certificatesLink": "Ver certificados →"
+    },
+    "work": {
+      "vela1": {
+        "company": "Vela1 (Contractor) | Remoto",
+        "period": "Febrero 2026 - Presente",
+        "description": {
+          "1": "**VelaHair** (desde agosto 2026), app de clientes para salones en **Flutter, Bloc y Drift**: lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y desde octubre construyo la app: theming por salón, invitación por deep link y QR, reservas con bloqueo de horario y seña, recompensas y referidos, caché offline y EN/ES/KO.",
+          "2": "Backend de VelaHair en **NestJS y MongoDB**: modelo de identidad entre salones documentado como ADR, rate limiting del inicio de sesión por código, y fixes de concurrencia y autorización fijados con tests e2e.",
+          "3": "**VelaGo** (desde marzo 2026), punto de venta mobile en **Flutter, Bloc y Drift**: investigué y propuse la arquitectura de almacenamiento local y sync, y la construí: SQLite con Drift, un **outbox durable** para que las ventas cobradas sobrevivan a la caída de red, migraciones versionadas y un motor de sync con orden por dependencias y pull incremental.",
+          "4": "Pagos con terminal en VelaGo: pagos divididos, propinas, reembolsos, devoluciones y cambios, y cierre de lote. También propuse y diseñé el rediseño de la UI. Soy el desarrollador principal de la app.",
+          "5": "**Merchant Portal (Business Platform) y storefront** (febrero a julio 2026): apps web para comercios en **React 19 y Next.js 15**, con configuración de tienda, checkout y un editor de tickets y KDS con vista previa en vivo."
+        }
+      },
+      "tireops": {
+        "company": "TireOps / TMBC (Freelance) | Remoto",
+        "period": "Mayo 2025 - Presente",
+        "description": {
+          "1": "Software de gestión de cubiertas para flotas, **en producción**, como app de escritorio Windows y app web contra el mismo backend. Soy el único desarrollador del producto completo.",
+          "2": "Convertí una app de escritorio en un **SaaS multi-tenant** con una base de datos por empresa: el tenant se resuelve desde el JWT firmado en cada request, con permisos por rol (**RBAC**).",
+          "3": "Backend en **Node.js, Express y Mongoose** sobre **MongoDB Atlas**, desplegado en Vercel; app **Electron** con actualizaciones automáticas, comprobantes impresos, reportes de desgaste y monitoreo con Sentry.",
+          "4": "Historial auditable: cada movimiento se puede corregir o deshacer, y la corrección queda registrada junto al original en lugar de pisarlo."
+        }
+      },
+      "artemisa": {
+        "company": "Artemisa (Freelance) | Remoto",
+        "period": "Septiembre 2024 - Mayo 2025",
+        "description": {
+          "1": "Mi primer proyecto grande: un e-commerce completo en **MERN** (React, TypeScript, Node.js, Express, MongoDB) con pagos por **MercadoPago** y un ERP simple para gestionar productos y stock, con un catálogo de unos 350 productos.",
+          "2": "API REST en Node.js y Express con autenticación **JWT**, manejo de imágenes, presupuestos, dashboards y panel de administración."
+        }
+      }
+    },
+    "education": {
+      "fullstack": {
+        "title": "Desarrollador Full-Stack",
+        "period": "Octubre 2023 - Enero 2025",
+        "description": "Carrera Full Stack Developer, terminada dentro del **top 10%** por notas y desempeño. Backend (Node.js/Express, autenticación JWT, MongoDB), frontend (React.js, JavaScript, Tailwind CSS) y despliegue. **Proyecto final enfocado en la arquitectura de e-commerce y bases de datos**."
+      },
+      "engineering": {
+        "title": "Ingeniería Electrónica (Incompleta, hasta 3er año)",
+        "institution": "UTN (Universidad Tecnológica Nacional)",
+        "description": "Estudios de electrónica, lógica y matemáticas que me dieron una **base sólida en lógica algorítmica y resolución de problemas complejos**."
+      },
+      "bachelor": {
+        "title": "Bachiller en Ciencias Económicas",
+        "description": "Formación que proporciona una base fundamental en economía y gestión, facilitando la comprensión de la **lógica financiera y empresarial** detrás de las soluciones de *software*."
+      }
+    }
+  },
+  "queHago": {
+    "title": "Qué hago",
+    "subtitle": "Producto de punta a punta, del diseño técnico al deploy.",
+    "items": {
+      "web": {
+        "title": "Web full stack",
+        "description": "Frontends en React y Next.js, APIs en NestJS y Node.js, MongoDB y testing automatizado."
+      },
+      "mobile": {
+        "title": "Mobile con Flutter",
+        "description": "Apps offline-first con sincronización, pensadas para conexiones inestables y uso diario."
+      },
+      "ia": {
+        "title": "IA y automatización",
+        "description": "Agentes y flujos con Claude Code y MCP para acelerar el desarrollo y automatizar tareas repetitivas.",
+        "tags": {
+          "agents": "Agentes",
+          "automation": "Automatización"
+        }
+      }
+    }
+  },
+  "highlights": {
+    "title": "Mi Proceso de Trabajo",
+    "items": {
+      "discovery": {
+        "title": "Discovery, Diseño y Especificación",
+        "paragraph": "Antes de codificar, investigo el problema, diseño las pantallas y el modelo de datos, y escribo la especificación (SDD) y las decisiones técnicas. Así el código parte de una base acordada y no de supuestos."
+      },
+      "testing": {
+        "title": "Desarrollo Guiado por Tests",
+        "paragraph": "Trabajo con TDD: primero el test que falla, después el código que lo hace pasar. Uso desarrollo asistido por IA (Claude Code) con subagentes y revisión doble a ciegas, y reviso los diffs."
+      },
+      "delivery": {
+        "title": "Entrega y Mantenimiento",
+        "paragraph": "Corro los tests de cada cambio antes de cada commit y la suite completa antes de cada push, con CI en GitHub Actions y monitoreo con Sentry. Después del lanzamiento sigo con fixes y features sobre el producto en producción."
+      }
+    }
+  },
+  "skills": {
+    "title": "Tecnologías y Habilidades",
+    "categories": {
+      "mobile": "Mobile y escritorio",
+      "security": "Seguridad, pagos y calidad",
+      "soft": "Habilidades Interpersonales"
+    },
+    "pills": {
+      "terminalPayments": "Pagos con terminal",
+      "problemSolving": "Resolución de Problemas",
+      "communication": "Comunicación Efectiva",
+      "teamwork": "Trabajo en Equipo",
+      "autonomy": "Autonomía",
+      "detail": "Atención al Detalle"
+    }
+  },
+  "certificates": {
+    "modalTitle": "Certificados de Programación",
+    "viewCertificate": "Ver certificado →",
+    "items": {
+      "desarrollo-web": {
+        "title": "Desarrollo Web",
+        "description": "HTML5, CSS3, Bootstrap, fundamentos de diseño responsive."
+      },
+      "javascript": {
+        "description": "Programación en JS, DOM, Firebase, Tailwind, SASS, SCSS."
+      },
+      "react": {
+        "description": "Migración de proyectos JS a JSX, uso de Firebase y Tailwind."
+      },
+      "frontend": {
+        "description": "Integración completa de tecnologías del lado del cliente. Uso de React, optimización de interfaces y mejores prácticas de desarrollo web moderno."
+      },
+      "backend1": {
+        "description": "Desarrollo con Node.js, Socket.io, CRUD, Postman."
+      },
+      "backend2": {
+        "description": "Autenticación, JWT, MongoDB, Handlebars."
+      },
+      "backend3": {
+        "description": "Contenedores con Docker, estructura modular con Nest.js, integración con MongoDB."
+      },
+      "fullstack": {
+        "description": "Título final de la carrera Full Stack Developer en Coderhouse. Integración completa de frontend y backend, despliegue en contenedores, seguridad y optimización full stack."
+      }
+    }
+  },
+  "contact": {
+    "heading": "Disponible para roles full stack remotos",
+    "subheading": "Hablemos de tu próximo proyecto.",
+    "paragraph": "Si buscás alguien para construir producto web y mobile, escribime o mirá mi CV.",
+    "ctaLabel": "Enviar Mensaje",
+    "emailHeading": "Envíame un email",
+    "plan": {
+      "title": "Estás consultando por el Plan:",
+      "hint": "Por favor, proporciona detalles clave en tu mensaje para iniciar la cotización."
+    },
+    "form": {
+      "name": "Tu Nombre Completo*",
+      "email": "Tu Email*",
+      "subject": "Asunto (Ej: Propuesta de Proyecto)",
+      "message": "Tu Mensaje*",
+      "planSubject": "Consulta por Plan {plan}",
+      "sending": "Enviando..."
+    },
+    "toast": {
+      "success": "¡Mensaje enviado! Me pondré en contacto contigo pronto.",
+      "error": "Error al enviar el mensaje. Intenta de nuevo más tarde.",
+      "network": "Ocurrió un error inesperado. Revisa tu conexión."
+    }
   }
 }

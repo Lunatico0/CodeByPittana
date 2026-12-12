@@ -3,10 +3,9 @@
 import Intro from "@sections/Hero/Intro";
 import { motion } from 'framer-motion'
 import ProfileImage from "@sections/Hero/ProfileImage";
-import type { HeroProps } from "@typings/hero";
 import { StaggerContainer } from "@lib/animationPresets";
 
-export default function Hero({ ...props }: HeroProps) {
+export default function Hero() {
   return (
     <motion.section
       id="hero"
@@ -16,7 +15,7 @@ export default function Hero({ ...props }: HeroProps) {
       animate="visible"
     >
       <ProfileImage />
-      <Intro {...props} />
+      <Intro />
     </motion.section >
   );
 }

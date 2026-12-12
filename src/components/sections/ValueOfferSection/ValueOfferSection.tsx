@@ -2,6 +2,7 @@
 
 import { FadeInSlideUpItem, StaggerContainer } from "@lib/animationPresets";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
 import PhoneIphoneRoundedIcon from "@mui/icons-material/PhoneIphoneRounded";
 import SmartToyRoundedIcon from "@mui/icons-material/SmartToyRounded";
@@ -15,7 +16,8 @@ const ICONS: Record<QueHagoIconKey, React.ElementType> = {
 };
 
 const ValueOfferSection = () => {
-  const { title, subtitle, items } = QUE_HAGO_DATA;
+  const t = useTranslations("queHago");
+  const { items } = QUE_HAGO_DATA;
 
   return (
     <motion.section
@@ -30,13 +32,13 @@ const ValueOfferSection = () => {
         variants={FadeInSlideUpItem}
         className="text-4xl font-bold text-center mb-4 text-text"
       >
-        {title}
+        {t("title")}
       </motion.h2>
       <motion.p
         variants={FadeInSlideUpItem}
         className="text-center text-text/70 text-lg mb-12 md:mb-16 text-balance"
       >
-        {subtitle}
+        {t("subtitle")}
       </motion.p>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -53,19 +55,22 @@ const ValueOfferSection = () => {
                   <Icon fontSize="medium" className="text-primary/80" />
                 </div>
                 <h3 className="text-lg md:text-xl font-semibold text-text text-balance">
-                  {item.title}
+                  {t(`items.${item.id}.title`)}
                 </h3>
               </div>
-              <p className="text-text/70 text-sm leading-relaxed mb-5">{item.description}</p>
+              <p className="text-text/70 text-sm leading-relaxed mb-5">{t(`items.${item.id}.description`)}</p>
               <ul className="flex flex-wrap gap-2 mt-auto">
-                {item.tags.map((tag) => (
+                {item.tags.map((tag) => {
+                  const label = typeof tag === "string" ? tag : t(`items.${item.id}.tags.${tag.key}`);
+                  return (
                   <li
-                    key={tag}
+                    key={label}
                     className="px-3 py-1 rounded-xl border border-primary/20 bg-primary/10 text-primary text-xs font-medium"
                   >
-                    {tag}
+                    {label}
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </motion.article>
           );

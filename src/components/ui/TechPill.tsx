@@ -2,9 +2,9 @@ import { FC } from "react";
 import { techIcons } from "@icons/techIcons";
 import { TechPillProps } from '@typings/techPill'
 
-const TechPill: FC<TechPillProps> = ({ name, value }) => {
+const TechPill: FC<TechPillProps & { iconKey?: string }> = ({ name, value, iconKey }) => {
   const key = name.toLowerCase().replace(/\s+/g, "").replace(/\.+/g, "").replace(/\/+/g, "");
-  const Icon = techIcons[key];
+  const Icon = techIcons[iconKey ?? key];
 
   return (
     <div

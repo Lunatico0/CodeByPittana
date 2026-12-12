@@ -16,12 +16,16 @@ export function projectSlug(project: Pick<ProjectCardData, "id"> & { name?: stri
   return String(project.id);
 }
 
-/** Texto de la tarjeta: la descripción local seguida de la de GitHub, sin "undefined". */
+/**
+ * Texto de la tarjeta: la descripción local seguida de la de GitHub, sin "undefined".
+ * `fallback` es el texto traducido para cuando no hay ninguna (por defecto, en español).
+ */
 export function cardDescription(
   project: Pick<ProjectCardData, "shortDescription" | "description">,
+  fallback = "Descripción no disponible.",
 ): string {
   const text = `${project.shortDescription ?? ""}${project.description ?? ""}`;
-  return text || "Descripción no disponible.";
+  return text || fallback;
 }
 
 /**
@@ -95,13 +99,23 @@ export function findProjectBySlug<T extends Pick<ProjectCardData, "id" | "name">
   );
 }
 
+/** Tipo de link al sitio: decide qué rótulo traducido se muestra (ver SITE_LABEL_KEY). */
+export type SiteKind = "discord" | "demo" | "site";
+
+/** Clave de projects.ui (messages) con el rótulo de cada tipo de link al sitio. */
+export const SITE_LABEL_KEY = {
+  discord: "addToDiscord",
+  demo: "tryDemo",
+  site: "visitSite",
+} as const satisfies Record<SiteKind, string>;
+
 export interface ProjectLinks {
   /** Link al código; siempre null si el repositorio es privado. */
   repoUrl: string | null;
   /** Mostrar el badge "Repositorio privado" en lugar del link a GitHub. */
   showPrivateBadge: boolean;
   /** Link al sitio o demo, solo si existe. */
-  site: { href: string; label: string } | null;
+  site: { href: string; kind: SiteKind } | null;
 }
 
 /** Decide qué links muestra la tarjeta y el detalle de un proyecto. */
@@ -117,11 +131,11 @@ export function getProjectLinks(
     site: siteUrl
       ? {
         href: siteUrl,
-        label: siteUrl.startsWith(DISCORD_AUTH_PREFIX)
-          ? "Añadir a Discord →"
+        kind: siteUrl.startsWith(DISCORD_AUTH_PREFIX)
+          ? "discord"
           : siteUrl.includes("demo=1")
-            ? "Probar demo →"
-            : "Visitar sitio →",
+            ? "demo"
+            : "site",
       }
       : null,
   };

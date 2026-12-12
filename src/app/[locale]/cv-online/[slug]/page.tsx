@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getCvData } from '@/src/lib/cvData';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getCvData, type CvTexts } from '@/src/lib/cvData';
 import CvRenderer from '@components/cv/CvRenderer';
 import { seoConfig } from '@data/seoConfig';
 import { getSeoLang } from '@lib/seoLang';
@@ -83,7 +83,9 @@ export default async function CvOnlinePage({ params }: CvPageProps) {
     return notFound();
   }
 
-  const cvData = getCvData(lang, layout);
+  // El idioma del CV sale del slug (es-visual, en-visual), no de la ruta: se piden sus textos aparte.
+  const messages = (await getMessages({ locale: lang })) as { cvOnline: CvTexts };
+  const cvData = getCvData(lang, layout, messages.cvOnline);
 
   return (
     <main className="min-h-screen bg-bg text-text p-4 md:p-8">

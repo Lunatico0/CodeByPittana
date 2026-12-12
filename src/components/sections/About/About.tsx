@@ -3,17 +3,23 @@
 import { FadeInSlideUpItem, StaggerContainer } from "@lib/animationPresets";
 import { markdownComponents } from "@lib/markdownComponents";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { useGlobalModal } from "@context/GlobalModalContext";
 import ButtonPrimary from "@ui/ButtonPrimary";
 import ButtonSecondary from "@ui/ButtonSecondary";
 import CardWithIcon from "@ui/CardWithIcon";
 import ParticlesBackground from "@ui/ParticlesBackground";
 import ReactMarkdown from "react-markdown";
-import type { AboutProps } from "@typings/about";
+import { AboutData } from "@data/about";
 import { techIcons } from "@icons/techIcons";
 
-export default function AboutSection({ heading, paragraphs, pillars, workStyleTitle, workStyle }: AboutProps) {
-  const markdownContent = paragraphs.join('\n\n');
+const numbered = (n: number) => Array.from({ length: n }, (_, i) => String(i + 1));
+
+export default function AboutSection() {
+  const t = useTranslations("about");
+  const tCv = useTranslations("cv");
+  const { paragraphCount, workStyleCount, pillars } = AboutData;
+  const markdownContent = numbered(paragraphCount).map((n) => t(`paragraphs.${n}`)).join('\n\n');
   const { openModal } = useGlobalModal();
   const Icon = techIcons['diploma'];
 
@@ -35,7 +41,7 @@ export default function AboutSection({ heading, paragraphs, pillars, workStyleTi
             variants={FadeInSlideUpItem}
             className="text-2xl md:text-4xl font-bold bg-gradient-to-t from-accent to-primary text-transparent bg-clip-text leading-tight md:max-w-[20ch] mx-auto text-center"
           >
-            {heading}
+            {t("heading")}
           </motion.h2>
 
           <div className="flex flex-col gap-2 max-w-[80ch] text-text/85 text-pretty">
@@ -49,8 +55,8 @@ export default function AboutSection({ heading, paragraphs, pillars, workStyleTi
               <motion.div key={pill.id} variants={FadeInSlideUpItem}>
                 <CardWithIcon
                   Icon={pill.Icon}
-                  title={pill.title}
-                  paragraph={pill.description}
+                  title={t(`pillars.${pill.id}.title`)}
+                  paragraph={t(`pillars.${pill.id}.description`)}
                   variant="about"
                   className="w-full"
                 />
@@ -65,19 +71,19 @@ export default function AboutSection({ heading, paragraphs, pillars, workStyleTi
         >
           <ParticlesBackground className={'hidden md:block'} />
           <motion.div variants={FadeInSlideUpItem} className="px-4">
-            <h3 className="text-lg font-semibold text-text mb-2">{workStyleTitle}</h3>
+            <h3 className="text-lg font-semibold text-text mb-2">{t("workStyleTitle")}</h3>
             <ul className="text-text/80 list-disc list-inside space-y-2 pl-3">
-              {workStyle.map((item) => (
-                <li key={item} className="list-disc list-outside pl-1">
-                  <ReactMarkdown components={markdownComponents}>{item}</ReactMarkdown>
+              {numbered(workStyleCount).map((n) => (
+                <li key={n} className="list-disc list-outside pl-1">
+                  <ReactMarkdown components={markdownComponents}>{t(`workStyle.${n}`)}</ReactMarkdown>
                 </li>
               ))}
             </ul>
           </motion.div>
 
           <motion.div variants={FadeInSlideUpItem} className="p-4">
-            <h4 className="text-lg text-primary font-semibold mb-2">¿Te gustaría que trabajemos juntos?</h4>
-            <p className="text-text/80 mb-4">Si tienes un proyecto o una idea, ¡hablemos y veamos cómo podemos hacerlo realidad!</p>
+            <h4 className="text-lg text-primary font-semibold mb-2">{t("cta.title")}</h4>
+            <p className="text-text/80 mb-4">{t("cta.text")}</p>
             <div className="flex justify-end w-full gap-4">
               <ButtonSecondary
                 as="button"
@@ -85,10 +91,10 @@ export default function AboutSection({ heading, paragraphs, pillars, workStyleTi
                 className="text-nowrap gap-2 !px-4"
               >
                 {Icon}
-                Descargar CV
+                {tCv("button")}
               </ButtonSecondary>
               <ButtonPrimary as='a' href="/contact">
-                Contáctame
+                {t("cta.contact")}
               </ButtonPrimary>
             </div>
           </motion.div>

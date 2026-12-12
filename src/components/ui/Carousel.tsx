@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { swipeDelta, wrapIndex } from "@lib/carousel";
 
 export interface CarouselImage {
@@ -14,6 +15,7 @@ export interface CarouselImage {
  * Con una sola imagen no muestra controles.
  */
 export default function Carousel({ images, label }: { images: CarouselImage[]; label: string }) {
+  const t = useTranslations("projects.ui.carousel");
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const count = images.length;
@@ -44,7 +46,7 @@ export default function Carousel({ images, label }: { images: CarouselImage[]; l
   return (
     <div
       role="region"
-      aria-roledescription="carrusel"
+      aria-roledescription={t("region")}
       aria-label={label}
       tabIndex={0}
       onKeyDown={onKeyDown}
@@ -65,8 +67,8 @@ export default function Carousel({ images, label }: { images: CarouselImage[]; l
             <div
               key={img.src}
               role="group"
-              aria-roledescription="diapositiva"
-              aria-label={`${i + 1} de ${count}`}
+              aria-roledescription={t("slide")}
+              aria-label={t("slideOf", { index: i + 1, count })}
               aria-hidden={i !== index}
               className="relative w-full shrink-0 aspect-[1400/805] bg-black/40"
             >
@@ -88,18 +90,18 @@ export default function Carousel({ images, label }: { images: CarouselImage[]; l
 
       {count > 1 && (
         <>
-          <button type="button" aria-label="Imagen anterior" onClick={() => go(-1)} className={`${arrow} left-2`}>
+          <button type="button" aria-label={t("previous")} onClick={() => go(-1)} className={`${arrow} left-2`}>
             <span aria-hidden="true">‹</span>
           </button>
-          <button type="button" aria-label="Imagen siguiente" onClick={() => go(1)} className={`${arrow} right-2`}>
+          <button type="button" aria-label={t("next")} onClick={() => go(1)} className={`${arrow} right-2`}>
             <span aria-hidden="true">›</span>
           </button>
-          <div className="mt-3 flex justify-center gap-2" role="group" aria-label="Elegir imagen">
+          <div className="mt-3 flex justify-center gap-2" role="group" aria-label={t("choose")}>
             {images.map((img, i) => (
               <button
                 key={img.src}
                 type="button"
-                aria-label={`Ir a la imagen ${i + 1}`}
+                aria-label={t("goTo", { index: i + 1 })}
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
                 className={`h-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
@@ -109,7 +111,7 @@ export default function Carousel({ images, label }: { images: CarouselImage[]; l
             ))}
           </div>
           <p className="sr-only" aria-live="polite">
-            {`Imagen ${index + 1} de ${count}: ${images[index].alt}`}
+            {t("status", { index: index + 1, count, alt: images[index].alt })}
           </p>
         </>
       )}

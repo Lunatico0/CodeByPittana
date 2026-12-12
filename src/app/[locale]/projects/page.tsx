@@ -26,7 +26,7 @@ export default async function ProjectsPage({ params }: PageProps) {
 
   return (
     <section className="p-6">
-      <Projects title="Todos los Proyectos" animate={true} limit={0} />
+      <Projects animate={true} limit={0} />
     </section>
   );
 }

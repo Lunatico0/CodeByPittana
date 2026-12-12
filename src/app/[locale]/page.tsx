@@ -10,24 +10,19 @@ import MainTechs from "@sections/MainTechsScroll/MainTechsScroll";
 import Projects from "@sections/Projects/Projects";
 import ValueOfferSection from "@sections/ValueOfferSection/ValueOfferSection";
 
-import { AboutData } from '@data/about';
-import { ExperienceData } from "@data/experience";
-import { HeroData } from "@data/hero";
-import { HighlightsData } from '@data/highlights';
-
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   return (
     <Suspense fallback={<Loading />}>
-      <Hero {...HeroData} />
+      <Hero />
 
-      <Highlights highlights={HighlightsData} />
+      <Highlights />
       <Projects title="Proyectos destacados" moreProjects={true} animate={false} limit={8} />
       <MainTechs />
-      <AboutSection {...AboutData} />
-      <ExperienceSection {...ExperienceData} />
+      <AboutSection />
+      <ExperienceSection />
       <ValueOfferSection />
       <ContactSection />
     </Suspense>

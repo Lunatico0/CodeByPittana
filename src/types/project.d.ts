@@ -49,8 +49,6 @@ export interface ProjectCardData {
 export interface PrivateProject extends ProjectCardData {
   id: string;
   isPrivate: true;
-  shortDescription: string;
-  longDescription: string;
   technologies: string[];
   image?: string;
   siteUrl?: string;

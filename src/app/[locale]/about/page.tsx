@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AboutData } from "@data/about";
 import AboutSection from "@sections/About/About";
 import { ogImageUrl, pageMetadata } from "@lib/seo";
 import { seoConfig } from "@data/seoConfig";
@@ -27,7 +26,7 @@ const Page = async ({ params }: PageProps) => {
 
   return (
     <div>
-      <AboutSection {...AboutData} />
+      <AboutSection />
     </div>
   );
 };

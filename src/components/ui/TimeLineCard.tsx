@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import TimeLine from "@ui/TimeLine";
 import ReactMarkdown from 'react-markdown';
 import { markdownComponents } from '@lib/markdownComponents';
@@ -9,6 +10,7 @@ interface ExtendedTimeLineCardProps extends TimeLineCardProps {
 }
 
 export default function TimeLineCard({ data, index, onFullStackClick }: ExtendedTimeLineCardProps) {
+  const t = useTranslations('experience');
   const id = data.id || data.id;
   const title = data.role || data.title;
   const subtitle = data.company || data.institution;
@@ -67,7 +69,7 @@ export default function TimeLineCard({ data, index, onFullStackClick }: Extended
           {subtitle} • {data.period}
         </p>
         {renderDescription()}
-        {isFullStack && <p className='absolute right-0 mr-4'>Ver certificados →</p>}
+        {isFullStack && <p className='absolute right-0 mr-4'>{t('titles.certificatesLink')}</p>}
       </div>
     </motion.div>
   );

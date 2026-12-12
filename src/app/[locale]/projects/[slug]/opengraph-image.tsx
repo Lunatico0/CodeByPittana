@@ -10,6 +10,6 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const { locale, slug } = await params;
   const t = await getTranslations({ locale, namespace: "og" });
   const texts = { available: t("available"), remote: t("remote"), project: t("project") };
-  const project = await getProject(slug);
+  const project = await getProject(slug, locale);
   return project ? projectOgImage(project, texts, locale) : homeOgImage(texts);
 }

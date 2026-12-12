@@ -1,14 +1,13 @@
-import type { ContactProps } from "@typings/contact";
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
+import type { ElementType } from 'react';
 
-export const ContactData: ContactProps = {
-  heading: "Disponible para roles full stack remotos",
-  subheading: "Hablemos de tu próximo proyecto.",
-  paragraph:
-    "Si buscás alguien para construir producto web y mobile, escribime o mirá mi CV.",
-  ctaLabel: "Enviar Mensaje",
+// Los textos de contacto (título, formulario, avisos) viven en messages/{es,en}.json (namespace "contact").
+// Acá solo van los links, que no cambian de idioma.
+export const ContactData: {
+  socialLinks: { Icon: ElementType; name: string; href: string }[];
+} = {
   socialLinks: [
     {
       Icon: GitHubIcon,
