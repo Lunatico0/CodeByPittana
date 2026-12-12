@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import DownloadCvButton from "@ui/DownloadCvButton";
 import LogoCodeByPittana from "@components/ui/LogoCodeByPittana";
 import useClickOutside from "@hooks/useClickOutside";
 import { useActiveSection, DESKTOP_SECTION_IDS, MOBILE_SECTION_IDS } from "@hooks/useActiveSection";
@@ -83,6 +84,11 @@ export default function Navbar() {
           })}
         </ul>
 
+        {/* === CV BUTTON DESKTOP === */}
+        <div className="hidden lg:block">
+          <DownloadCvButton className="!py-2 text-sm" />
+        </div>
+
         {/* === MOBILE MENU ICON === */}
         <button
           onClick={() => setIsOpen(!isOpen)}
@@ -120,6 +126,10 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
+              <DownloadCvButton
+                onClick={() => setIsOpen(false)}
+                className="w-full min-h-11 !bg-primary/10"
+              />
             </motion.div>
           )}
         </AnimatePresence>
