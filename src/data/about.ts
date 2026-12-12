@@ -7,7 +7,7 @@ import SettingsSuggestRoundedIcon from '@mui/icons-material/SettingsSuggestRound
 export const AboutData: AboutProps = {
   heading: "Sobre mí.",
   paragraphs: [`
-Soy **Full Stack Engineer** y trabajo con **TypeScript** en todo el producto: **React y Next.js** en la web, **NestJS y Express con MongoDB** en el backend, y **Flutter** en mobile. En **Vela1** entré con trabajo de frontend y hoy desarrollo servicios de backend y dos apps en Flutter: **VelaGo**, un punto de venta mobile para comercios, y **VelaHair**, una app de clientes para salones que construyo casi en solitario, desde el discovery y el diseño.
+Soy **Full Stack Engineer** y trabajo con **TypeScript** en todo el producto: **React y Next.js** en la web, **NestJS y Express con MongoDB** en el backend, y **Flutter** en mobile. En **Vela1** entré con trabajo de frontend y hoy desarrollo servicios de backend y dos apps en Flutter: **VelaGo**, un punto de venta mobile para comercios, y **VelaHair**, una app de clientes para salones que construyo desde el discovery y el diseño.
 
 Mi diferencial es el **mobile offline-first**: investigué, propuse y construí la capa de persistencia local y sincronización del punto de venta (**SQLite con Drift**, un outbox durable, migraciones versionadas y manejo de conflictos), para que una venta cobrada sobreviva a una caída de red o a un reinicio de la app.
 

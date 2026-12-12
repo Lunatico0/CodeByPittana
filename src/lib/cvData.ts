@@ -141,7 +141,7 @@ const CV_BASE_DATA = {
             title: "VelaHair: app de clientes para salones (Flutter, Bloc, Drift)",
             meta: "Ago 2026 a Presente · Mi foco principal",
             bullets: [
-              "Lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y después construí la app casi en solitario: theming por salón, invitación por deep link y QR, reservas con bloqueo de horario y seña, recompensas y referidos, caché offline, EN/ES/KO.",
+              "Lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y después construí la app: theming por salón, invitación por deep link y QR, reservas con bloqueo de horario y seña, recompensas y referidos, caché offline, EN/ES/KO.",
               "Construí lo que la app necesita en la plataforma VelaStudio: backend en **NestJS y MongoDB** (modelo de identidad entre salones documentado como ADR, rate limiting del código de acceso, fixes de concurrencia y autorización fijados con tests e2e) y las páginas web que abren la app.",
             ],
           },

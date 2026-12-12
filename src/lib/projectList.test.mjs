@@ -200,6 +200,7 @@ test("datos reales: los textos de Vela1 no traen estado de productos ni datos in
     /comercios reales/i,
     /real merchants/i,
     /dos tercios/i,
+    /casi en solitario/i,
     /two thirds/i,
     /permiso de la empresa/i,
     /aprobad[ao]s? (formalmente )?por el equipo/i,

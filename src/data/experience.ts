@@ -8,7 +8,7 @@ export const ExperienceData: ExperienceProps = {
       company: "Vela1 (Contractor) | Remoto",
       period: "Febrero 2026 - Presente",
       description: [
-        "**VelaHair** (desde agosto 2026), app de clientes para salones en **Flutter, Bloc y Drift**: lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y desde octubre construyo la app casi en solitario: theming por salón, invitación por deep link y QR, reservas con bloqueo de horario y seña, recompensas y referidos, caché offline y EN/ES/KO.",
+        "**VelaHair** (desde agosto 2026), app de clientes para salones en **Flutter, Bloc y Drift**: lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y desde octubre construyo la app: theming por salón, invitación por deep link y QR, reservas con bloqueo de horario y seña, recompensas y referidos, caché offline y EN/ES/KO.",
         "Backend de VelaHair en **NestJS y MongoDB**: modelo de identidad entre salones documentado como ADR, rate limiting del inicio de sesión por código, y fixes de concurrencia y autorización fijados con tests e2e.",
         "**VelaGo** (desde marzo 2026), punto de venta mobile en **Flutter, Bloc y Drift**: investigué y propuse la arquitectura de almacenamiento local y sync, y la construí: SQLite con Drift, un **outbox durable** para que las ventas cobradas sobrevivan a la caída de red, migraciones versionadas y un motor de sync con orden por dependencias y pull incremental.",
         "Pagos con terminal en VelaGo: pagos divididos, propinas, reembolsos, devoluciones y cambios, y cierre de lote. También propuse y diseñé el rediseño de la UI. Soy el desarrollador principal de la app.",

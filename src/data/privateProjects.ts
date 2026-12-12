@@ -20,7 +20,7 @@ export const privateProjects: PrivateProject[] = [
 Vela1 desarrolla software para comercios: punto de venta, e-commerce y gestión de salones. Trabajo ahí como **Full Stack Engineer (Contractor)** desde febrero de 2026, en tres líneas de producto. El código es de la empresa, por eso el repositorio es privado.
 
 ### VelaHair: app de clientes para salones (desde agosto 2026)
-- Lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y desde octubre construyo la app en **Flutter, Bloc y Drift** casi en solitario.
+- Lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y desde octubre construyo la app en **Flutter, Bloc y Drift**.
 - Una sola app que reúne todos los salones, cada uno con su propia marca gracias al theming en tiempo de ejecución.
 - Invitación por deep link y QR, inicio de sesión por teléfono y código, reservas con bloqueo de horario y seña pagada dentro de la app, recompensas y referidos, modo offline de solo lectura y EN/ES/KO.
 - Backend en **NestJS y MongoDB**: modelo de identidad entre salones documentado como ADR, rate limiting del inicio de sesión por código, y fixes de concurrencia y autorización fijados con tests e2e.
