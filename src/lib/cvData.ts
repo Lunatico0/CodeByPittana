@@ -116,12 +116,12 @@ const CV_BASE_DATA = {
 
   summary: {
     es: [
-      "**Full Stack Engineer** que trabaja en todo el producto: **React y Next.js** en la web, **NestJS y Express con MongoDB** en el backend, y **Flutter** en mobile. En **Vela1** entré con trabajo de frontend y hoy desarrollo servicios de backend y dos apps en Flutter: un punto de venta **en producción** con comercios reales y una app de clientes para salones camino a su lanzamiento.",
+      "**Full Stack Engineer** que trabaja en todo el producto: **React y Next.js** en la web, **NestJS y Express con MongoDB** en el backend, y **Flutter** en mobile. En **Vela1** entré con trabajo de frontend y hoy desarrollo servicios de backend y dos apps en Flutter: un punto de venta mobile para comercios y una app de clientes para salones.",
       "Mi diferencial es el **mobile offline-first**: investigué, propuse y construí la capa de persistencia local y sync de un punto de venta en Flutter (**SQLite con Drift**, outbox durable, migraciones versionadas, manejo de conflictos).",
       "Me importa la exactitud donde hay dinero e identidad: cobros idempotentes, saldos atómicos, concurrencia entre dispositivos, RBAC y aislamiento multi-tenant. Trabajo con **TDD** y **SDD**, y con desarrollo asistido por IA (**Claude Code** con SDD, subagentes, modelo por fase y revisión doble a ciegas): reviso los diffs, corro los tests de cada cambio antes de cada commit y la suite completa antes de cada push.",
     ],
     en: [
-      "**Full Stack Engineer** working across the whole product: **React and Next.js** on the web, **NestJS and Express with MongoDB** on the backend, and **Flutter** on mobile. At **Vela1** I joined on frontend work and today ship backend services and two Flutter apps: a point of sale **in production** with real merchants and a salon customer app on its way to launch.",
+      "**Full Stack Engineer** working across the whole product: **React and Next.js** on the web, **NestJS and Express with MongoDB** on the backend, and **Flutter** on mobile. At **Vela1** I joined on frontend work and today ship backend services and two Flutter apps: a mobile point of sale for merchants and a salon customer app.",
       "My differentiator is **offline-first mobile**: I researched, proposed and built the local persistence and sync layer of a Flutter point of sale (**SQLite via Drift**, a durable outbox, versioned schema migrations, conflict handling).",
       "I care about correctness where money and identity are involved: idempotent charges, atomic balance updates, race conditions between devices, RBAC and multi-tenant isolation. I work test-first (**TDD**) with **SDD**, and AI-assisted (**Claude Code** with SDD, subagents, a model per phase and blind double review): I review the diffs, run the tests of each change before every commit and the full suite before every push.",
     ],
@@ -146,12 +146,12 @@ const CV_BASE_DATA = {
             ],
           },
           {
-            title: "VelaGo: punto de venta mobile en producción (Flutter, Bloc, Drift)",
+            title: "VelaGo: punto de venta mobile (Flutter, Bloc, Drift)",
             meta: "Mar 2026 a Presente",
             bullets: [
-              "Investigué y propuse la arquitectura de almacenamiento local y sync (aprobada por el equipo) y la construí: **SQLite con Drift**, un **outbox durable** para que las ventas cobradas sobrevivan a la caída de red, migraciones hasta v8 y un motor de sync con estacionamiento de rechazos, orden por dependencias y pull incremental.",
+              "Investigué y propuse la arquitectura de almacenamiento local y sync y la construí: **SQLite con Drift**, un **outbox durable** para que las ventas cobradas sobrevivan a la caída de red, migraciones hasta v8 y un motor de sync con estacionamiento de rechazos, orden por dependencias y pull incremental.",
               "Construí los pagos con terminal (divididos, propinas, reembolsos, cierre de lote), devoluciones y cambios, y el bloqueo entre terminales de las órdenes en espera.",
-              "Propuse y diseñé el rediseño de la UI, aprobado por el equipo. Desarrollador principal: cerca de dos tercios de los commits.",
+              "Propuse y diseñé el rediseño de la UI. Desarrollador principal de la app.",
             ],
           },
           {
@@ -220,12 +220,12 @@ const CV_BASE_DATA = {
             ],
           },
           {
-            title: "VelaGo: mobile point of sale in production (Flutter, Bloc, Drift)",
+            title: "VelaGo: mobile point of sale (Flutter, Bloc, Drift)",
             meta: "Mar 2026 to Present",
             bullets: [
-              "Researched and proposed the local storage and sync architecture (approved by the team), then built it: **SQLite via Drift**, a **durable outbox** so charged sales survive network loss, migrations up to v8, and a sync engine with rejection parking, dependency ordering and incremental pull.",
+              "Researched and proposed the local storage and sync architecture, then built it: **SQLite via Drift**, a **durable outbox** so charged sales survive network loss, migrations up to v8, and a sync engine with rejection parking, dependency ordering and incremental pull.",
               "Built card terminal payments (split, tips, refunds, settlement), returns and exchanges, and cross-terminal locking of held orders.",
-              "Proposed and designed the app's UI redesign, approved by the team. Main developer: about two thirds of the commits.",
+              "Proposed and designed the app's UI redesign. Main developer of the app.",
             ],
           },
           {

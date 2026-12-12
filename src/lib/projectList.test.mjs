@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 // Tests de la mezcla de proyectos privados (manuales) con los de GitHub.
 // Correr con: node --test src/lib/projectList.test.mjs  (o npm test)
 // Node 24 importa los .ts directo (type stripping), sin dependencias.
@@ -190,7 +190,31 @@ test("datos reales: Vela1 y Verōk privados, en ese orden, sin repo; Vela1 sin i
     assert.ok(p.shortDescription.length > 0);
     assert.ok(p.longDescription.length > 0);
   }
-  assert.equal(privateProjects[0].image, undefined, "Vela1 va sin imagen (sin permiso de la empresa)");
+  assert.equal(privateProjects[0].image, undefined, "Vela1 va sin imagen");
+});
+
+test("datos reales: los textos de Vela1 no traen estado de productos ni datos internos", () => {
+  const files = ["../data/hero.ts", "../data/about.ts", "../data/experience.ts", "../data/privateProjects.ts", "./cvData.ts"];
+  const banned = [
+    /en producci[oó]n con comercios/i,
+    /comercios reales/i,
+    /real merchants/i,
+    /dos tercios/i,
+    /two thirds/i,
+    /permiso de la empresa/i,
+    /aprobad[ao]s? (formalmente )?por el equipo/i,
+    /approved (formally )?by the team/i,
+    /camino a (su )?lanzamiento/i,
+    /on its way to launch/i,
+    /punto de venta (mobile )?en producci[oó]n/i,
+    /point of sale in production/i,
+  ];
+  for (const file of files) {
+    const text = readFileSync(new URL(file, import.meta.url), "utf8");
+    for (const re of banned) {
+      assert.doesNotMatch(text, re, `${file} contiene ${re}`);
+    }
+  }
 });
 
 test("datos reales: controlCubiertas se muestra, primero entre los de GitHub", () => {

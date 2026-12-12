@@ -14,23 +14,22 @@ export const privateProjects: PrivateProject[] = [
     id: "vela1",
     name: "Vela1",
     isPrivate: true,
-    // Sin imagen a propósito: todavía no hay permiso de la empresa para capturas.
     shortDescription:
-      "Full Stack Engineer (Contractor) en Vela1, software para comercios: VelaHair, app de clientes para salones en camino a lanzamiento; VelaGo, punto de venta mobile en producción con comercios reales; y el Merchant Portal (Business Platform).",
+      "Full Stack Engineer (Contractor) en Vela1, plataforma SaaS para comercios: VelaHair, app de clientes para salones; VelaGo, punto de venta mobile offline-first; y el Merchant Portal (Business Platform), panel web para comercios.",
     longDescription: `
 Vela1 desarrolla software para comercios: punto de venta, e-commerce y gestión de salones. Trabajo ahí como **Full Stack Engineer (Contractor)** desde febrero de 2026, en tres líneas de producto. El código es de la empresa, por eso el repositorio es privado.
 
 ### VelaHair: app de clientes para salones (desde agosto 2026)
-- **En camino a lanzamiento.** Lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y desde octubre construyo la app en **Flutter, Bloc y Drift** casi en solitario.
+- Lideré el discovery y el diseño (research, diseño de pantallas, prototipos navegables v1 y v2) y desde octubre construyo la app en **Flutter, Bloc y Drift** casi en solitario.
 - Una sola app que reúne todos los salones, cada uno con su propia marca gracias al theming en tiempo de ejecución.
 - Invitación por deep link y QR, inicio de sesión por teléfono y código, reservas con bloqueo de horario y seña pagada dentro de la app, recompensas y referidos, modo offline de solo lectura y EN/ES/KO.
 - Backend en **NestJS y MongoDB**: modelo de identidad entre salones documentado como ADR, rate limiting del inicio de sesión por código, y fixes de concurrencia y autorización fijados con tests e2e.
 
 ### VelaGo: punto de venta mobile (desde marzo 2026)
-- **En producción con comercios reales.** Flutter, Bloc, GoRouter y Drift.
-- Investigué y propuse la arquitectura de almacenamiento local y sync (aprobada formalmente por el equipo) y la construí: SQLite con Drift, un **outbox durable** para que las ventas cobradas sobrevivan a la caída de red, migraciones versionadas y un motor de sync con orden por dependencias y pull incremental.
+- Flutter, Bloc, GoRouter y Drift.
+- Investigué y propuse la arquitectura de almacenamiento local y sync, y la construí: SQLite con Drift, un **outbox durable** para que las ventas cobradas sobrevivan a la caída de red, migraciones versionadas y un motor de sync con orden por dependencias y pull incremental.
 - Pagos con terminal: pagos divididos, propinas, cierre de lote, devoluciones y cambios, y bloqueo entre terminales de las órdenes en espera.
-- Propuse y diseñé el rediseño de la UI, aprobado formalmente. Soy el desarrollador principal, con cerca de dos tercios de los commits.
+- Propuse y diseñé el rediseño de la UI. Soy el desarrollador principal de la app.
 
 ### Merchant Portal (Business Platform) y storefront (febrero a julio 2026)
 - Apps web para comercios en **React 19 y Next.js 15**: configuración de tienda (horarios, usuarios con configuración de 2FA, grupos de clientes), checkout del storefront y un editor de tickets, comandas y tablero KDS con vista previa en vivo.
