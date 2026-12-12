@@ -17,7 +17,7 @@ const Intro = () => {
       className="md:w-3/5 text-center md:text-left"
     >
 
-      <p className="inline-flex items-center gap-2 mb-4 px-3.5 py-1.5 rounded-full border border-accent/40 bg-accent/7 text-accent text-[13px] font-semibold">
+      <p className="flex w-fit mx-auto md:mx-0 items-center gap-2 mb-4 px-3.5 py-1.5 rounded-full border border-accent/40 bg-accent/7 text-accent text-[13px] font-semibold">
         <span aria-hidden="true" className="w-2 h-2 rounded-full bg-accent" />
         {t('availability')}
       </p>
