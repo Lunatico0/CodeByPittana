@@ -1,4 +1,4 @@
-import { NavLink, NavId } from "@typings/navigation";
+import type { NavLink, NavId } from "@typings/navigation";
 
 const allLinks: Record<string, NavLink> = {
   hero: { href: "/#hero", id: 'hero', label: "Inicio" },
@@ -7,7 +7,7 @@ const allLinks: Record<string, NavLink> = {
   tech: { href: "/#tech", id: 'tech', label: "Habilidades" },
   about: { href: "/#about", id: 'about', label: "Sobre mí" },
   experience: { href: "/#experience", id: 'experience', label: "Experiencia" },
-  value: { href: "/#value", id: 'value', label: "Servicios" },
+  value: { href: "/#value", id: 'value', label: "Qué hago" },
   contact: { href: "/#contact", id: 'contact', label: "Contacto" },
 };
 
@@ -21,7 +21,6 @@ export const links = buildLinks([
   'tech',
   'about',
   'experience',
-  'value',
   'contact'
 ]);
 
@@ -32,7 +31,6 @@ export const mobileLinks = buildLinks([
   'tech',
   'about',
   'experience',
-  'value',
   'contact'
 ]);
 
@@ -58,5 +56,4 @@ export const pagesLinks = [
   { href: "/about", id: 'about', label: "Sobre mí" },
   { href: "/contact", id: 'contact', label: "Contacto" },
   { href: "/projects", id: 'projects', label: "Proyectos" },
-  { href: "/services", id: 'experience', label: "Servicios" },
 ];

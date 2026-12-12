@@ -38,6 +38,12 @@ const nextConfig: NextConfig = {
         destination: "/projects/controlCubiertas",
         permanent: true,
       },
+      // Servicios y precios se reemplazaron por la sección "Qué hago" del home.
+      {
+        source: "/services",
+        destination: "/#value",
+        permanent: true,
+      },
     ];
   },
 };

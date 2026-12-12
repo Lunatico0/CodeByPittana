@@ -11,3 +11,5 @@ Construyo productos de punta a punta con **TypeScript**: **React y Next.js** en 
   secondaryCta: "Ver proyectos",
   secondaryHREF: "#projects",
 };
+
+export const HeroAvailability = "Disponible para roles full stack remotos";

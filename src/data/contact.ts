@@ -4,10 +4,10 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
 
 export const ContactData: ContactProps = {
-  heading: "Convierte tu idea en código.",
+  heading: "Disponible para roles full stack remotos",
   subheading: "Hablemos de tu próximo proyecto.",
   paragraph:
-    "Ya sea una plataforma compleja, una aplicación móvil o simplemente quieres saludar, estoy listo para escuchar y colaborar. Utiliza el formulario o contáctame directamente.",
+    "Si buscás alguien para construir producto web y mobile, escribime o mirá mi CV.",
   ctaLabel: "Enviar Mensaje",
   socialLinks: [
     {

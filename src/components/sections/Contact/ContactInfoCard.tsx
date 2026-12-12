@@ -10,7 +10,7 @@ const ContactInfoCard: React.FC = () => {
 
   return (
     <div className="flex flex-col justify-center">
-      <h2 className="text-4xl md:text-5xl font-extrabold text-primary mb-4 leading-tight">
+      <h2 className="text-3xl md:text-4xl font-extrabold text-primary mb-4 leading-tight">
         {ContactData.heading}
       </h2>
       <h3 className="text-xl md:text-2xl font-semibold text-accent mb-6">

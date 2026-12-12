@@ -1,14 +1,21 @@
 "use client";
 
-import { FadeInSlideUpItem, StaggerContainer } from '@lib/animationPresets';
-import { motion } from 'framer-motion';
-import DualCTACard from '@ui/DualCTACard'
-import { VALUE_OFFER_SECTION_DATA } from '@data/ValueOffer';
-import CardWithIcon from '@/src/components/ui/CardWithIcon';
+import { FadeInSlideUpItem, StaggerContainer } from "@lib/animationPresets";
+import { motion } from "framer-motion";
+import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
+import PhoneIphoneRoundedIcon from "@mui/icons-material/PhoneIphoneRounded";
+import SmartToyRoundedIcon from "@mui/icons-material/SmartToyRounded";
+import { QUE_HAGO_DATA } from "@data/queHago";
+import type { QueHagoIconKey } from "@data/queHago";
 
+const ICONS: Record<QueHagoIconKey, React.ElementType> = {
+  web: LanguageRoundedIcon,
+  mobile: PhoneIphoneRoundedIcon,
+  ia: SmartToyRoundedIcon,
+};
 
 const ValueOfferSection = () => {
-  const { pillars, ctas } = VALUE_OFFER_SECTION_DATA;
+  const { title, subtitle, items } = QUE_HAGO_DATA;
 
   return (
     <motion.section
@@ -19,57 +26,53 @@ const ValueOfferSection = () => {
       viewport={{ once: true, amount: 0.1 }}
       className="w-full mx-auto py-12 md:py-24 scroll-mt-28"
     >
-      {/* Título Principal */}
       <motion.h2
         variants={FadeInSlideUpItem}
-        className="text-4xl font-bold text-center mb-12 md:mb-16 text-text"
+        className="text-4xl font-bold text-center mb-4 text-text"
       >
-        Mi Oferta de Valor
+        {title}
       </motion.h2>
+      <motion.p
+        variants={FadeInSlideUpItem}
+        className="text-center text-text/70 text-lg mb-12 md:mb-16 text-balance"
+      >
+        {subtitle}
+      </motion.p>
 
-      {/* === GRID 1: Pilares de Valor (3 columnas) === */}
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-        {pillars.map((pillar) => (
-          <CardWithIcon
-            key={pillar.id}
-            paragraph={pillar.description}
-            {...pillar}
-            className='border border-tertiary/50 text-shadow-2xs text-shadow-tertiary/70'
-          />
-        ))}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {items.map((item) => {
+          const Icon = ICONS[item.icon];
+          return (
+            <motion.article
+              key={item.id}
+              variants={FadeInSlideUpItem}
+              className={`relative overflow-hidden rounded-xl border p-6 flex flex-col bg-secondary/50 transition-all hover:border-primary/80 hover:shadow-[0_0_15px_rgba(158,153,255,0.3)] ${item.featured ? "border-primary" : "border-secondary/70"}`}
+            >
+              <div className="flex items-center gap-4 mb-3">
+                <div className="p-3 rounded-full bg-primary/10 text-primary-light">
+                  <Icon fontSize="medium" className="text-primary/80" />
+                </div>
+                <h3 className="text-lg md:text-xl font-semibold text-text text-balance">
+                  {item.title}
+                </h3>
+              </div>
+              <p className="text-text/70 text-sm leading-relaxed mb-5">{item.description}</p>
+              <ul className="flex flex-wrap gap-2 mt-auto">
+                {item.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="px-3 py-1 rounded-xl border border-primary/20 bg-primary/10 text-primary text-xs font-medium"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
+          );
+        })}
       </div>
-
-      {
-        true ?
-          (
-            < div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <DualCTACard
-                key={ctas[0].id}
-                {...ctas[0]}
-                isPrimary={false}
-                className='hover:border-tertiary'
-              />
-              <DualCTACard
-                key={ctas[1].id}
-                {...ctas[1]}
-                isPrimary={true}
-                className='hover:border-tertiary'
-              />
-            </div>
-          ) : (
-            < div className="flex justify-center items-center w-3/5 mx-auto" >
-              <DualCTACard
-                key={ctas[1].id}
-                {...ctas[1]}
-                isPrimary={false}
-                className='hover:border-tertiary'
-              />
-            </div >
-          )
-      }
-    </motion.section >
+    </motion.section>
   );
-}
+};
 
-export default ValueOfferSection
+export default ValueOfferSection;
