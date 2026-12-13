@@ -77,6 +77,23 @@ async function loadScreenshot(imagePath: string | undefined, w: number, h: numbe
   }
 }
 
+/** Logo real (public/images/logo-og.png, generado desde logo-og.svg) como data URI, o null si falta. */
+async function loadLogo(): Promise<string | null> {
+  try {
+    const file = await readFile(path.join(process.cwd(), "public", "images", "logo-og.png"));
+    return `data:image/png;base64,${file.toString("base64")}`;
+  } catch (error) {
+    console.warn("OG: no se pudo leer el logo", error);
+    return null;
+  }
+}
+
+function LogoMark({ logo, size }: { logo: string | null; size: number }) {
+  if (!logo) return null;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={logo} alt="" width={size} height={size} />;
+}
+
 const gradientText = {
   backgroundImage: GRADIENT,
   backgroundClip: "text",
@@ -123,27 +140,12 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
 }
 
-function HomeImage({ texts }: { texts: OgTexts }) {
+function HomeImage({ texts, logo }: { texts: OgTexts; logo: string | null }) {
   return (
     <Frame>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", padding: "56px 72px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 52,
-              height: 52,
-              borderRadius: 26,
-              border: `3px solid ${C.primary}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 30,
-              fontWeight: 700,
-              color: C.primary,
-            }}
-          >
-            P
-          </div>
+          <LogoMark logo={logo} size={92} />
           <div style={{ fontSize: 28, color: C.gray }}>{HOST}</div>
         </div>
 
@@ -183,7 +185,7 @@ export interface OgProject {
 
 const SHOT = { w: 600, h: 478 };
 
-function ProjectImage({ project, texts }: { project: OgProject; texts: OgTexts }) {
+function ProjectImage({ project, texts, logo }: { project: OgProject; texts: OgTexts; logo: string | null }) {
   const hasShot = project.screenshot !== null;
   const nameSize = project.name.length > 16 ? 64 : project.name.length > 12 ? 60 : 84;
   return (
@@ -199,7 +201,10 @@ function ProjectImage({ project, texts }: { project: OgProject; texts: OgTexts }
             paddingRight: hasShot ? 40 : 0,
           }}
         >
-          <div style={{ fontSize: 26, color: C.gray }}>{`${texts.project} · Patricio Pittana`}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <LogoMark logo={logo} size={72} />
+            <div style={{ fontSize: 26, color: C.gray }}>{`${texts.project} · Patricio Pittana`}</div>
+          </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: nameSize, fontWeight: 700, lineHeight: 1.05, ...gradientText }}>{project.name}</div>
             <div style={{ fontSize: 32, marginTop: 18, lineHeight: 1.25 }}>{project.summary}</div>
@@ -244,7 +249,8 @@ function ProjectImage({ project, texts }: { project: OgProject; texts: OgTexts }
 }
 
 export async function homeOgImage(texts: OgTexts): Promise<ImageResponse> {
-  return new ImageResponse(<HomeImage texts={texts} />, { ...OG_SIZE, fonts: await loadFonts() });
+  const [fonts, logo] = await Promise.all([loadFonts(), loadLogo()]);
+  return new ImageResponse(<HomeImage texts={texts} logo={logo} />, { ...OG_SIZE, fonts });
 }
 
 export async function projectOgImage(
@@ -258,10 +264,10 @@ export async function projectOgImage(
   texts: OgTexts,
   locale: string = "es",
 ): Promise<ImageResponse> {
-  const [fonts, screenshot] = await Promise.all([loadFonts(), loadScreenshot(project.image, SHOT.w, SHOT.h)]);
+  const [fonts, screenshot, logo] = await Promise.all([loadFonts(), loadScreenshot(project.image, SHOT.w, SHOT.h), loadLogo()]);
   const summary = truncateText(project.shortDescription || project.description || getSeoText(locale).description, 110);
   const tags = (project.technologies ?? []).slice(0, 4);
-  return new ImageResponse(<ProjectImage project={{ name: project.name, summary, tags, screenshot }} texts={texts} />, {
+  return new ImageResponse(<ProjectImage project={{ name: project.name, summary, tags, screenshot }} texts={texts} logo={logo} />, {
     ...OG_SIZE,
     fonts,
   });
