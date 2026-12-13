@@ -4,5 +4,5 @@ export const HeroData = {
   title: "Patricio Pittana",
   subtitle: `## Full Stack Engineer`,
   ctaHREF: "/contact",
-  secondaryHREF: "#projects",
+  secondaryHREF: "/#projects",
 };

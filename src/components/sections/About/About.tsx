@@ -93,7 +93,7 @@ export default function AboutSection() {
                 {Icon}
                 {tCv("button")}
               </ButtonSecondary>
-              <ButtonPrimary as='a' href="/contact">
+              <ButtonPrimary as="link" href="/contact">
                 {t("cta.contact")}
               </ButtonPrimary>
             </div>

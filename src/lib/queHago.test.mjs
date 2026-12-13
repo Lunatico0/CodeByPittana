@@ -59,7 +59,7 @@ test("solo la tarjeta de Flutter es la destacada", () => {
 
 test("hero: texto, botones y disponibilidad en los dos idiomas; el data solo trae destinos", () => {
   assert.equal(HeroData.ctaHREF, "/contact");
-  assert.equal(HeroData.secondaryHREF, "#projects");
+  assert.equal(HeroData.secondaryHREF, "/#projects");
   for (const locale of LOCALES) {
     for (const key of ["paragraph", "ctaLabel", "secondaryCta", "availability"]) text(MESSAGES[locale], `hero.${key}`);
   }
