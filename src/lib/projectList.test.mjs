@@ -247,11 +247,11 @@ test("datos reales: controlCubiertas se muestra, primero entre los de GitHub", (
   assert.equal(GITHUB_ORDER[0], "controlCubiertas");
 });
 
-test("datos reales: LunaticAssist (Lunatic) se muestra desde su repo publico, segundo entre los de GitHub", () => {
+test("datos reales: LunaticAssist (Lunatic Assist) se muestra desde su repo publico, segundo entre los de GitHub", () => {
   assert.equal(GITHUB_WHITELIST.includes("LunaticAssist"), true);
   assert.equal(GITHUB_ORDER[1], "LunaticAssist");
   const details = extraProjectDetails.LunaticAssist;
-  assert.equal(details.name, "Lunatic");
+  assert.equal(details.name, "Lunatic Assist");
   assert.equal(details.shortDescription, undefined, "los textos viven en messages/*.projects.json");
   for (const lang of ["es", "en"]) {
     const texts = itemsOf(lang).LunaticAssist;
@@ -269,7 +269,7 @@ test("datos reales: LunaticAssist (Lunatic) se muestra desde su repo publico, se
   for (const lang of ["es", "en"]) {
     const [raw] = buildGithubCards([repo(7, "LunaticAssist", { description: "De GitHub" })], extraProjectDetails, GITHUB_WHITELIST, GITHUB_ORDER);
     const card = localizeProject(raw, itemsOf(lang));
-    assert.equal(card.name, "Lunatic");
+    assert.equal(card.name, "Lunatic Assist");
     assert.equal(projectSlug(card), "LunaticAssist");
     assert.equal(cardDescription(card), itemsOf(lang).LunaticAssist.shortDescription, "la tarjeta no repite la descripcion de GitHub");
     assert.equal(card.gallery.length, details.gallery.length);

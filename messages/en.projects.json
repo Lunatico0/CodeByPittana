@@ -41,14 +41,14 @@
         "shortDescription": "My personal AI assistant: it runs several Claude Code sessions at once, the AI asks for typed actions that the app validates and applies with undo, and it connects to Outlook and Teams over MCP. Dependency-free Node.",
         "longDescription": "A personal assistant that I designed and built to organize my day as a developer, and that I use every day. It runs **only on my machine** (a Node server on 127.0.0.1 with a web interface) and is built with **Node.js and vanilla JavaScript, with no npm dependencies**. The most interesting part is how it integrates AI: it is not a loose chat but an app that **orchestrates agents** and controls what the AI can touch.\n\n### AI integration\n- **Several Claude Code sessions at once.** It opens interactive sessions in each project's folder, sends them requests and receives their replies **over HTTP** into a durable inbox. It detects which ones are alive (pid and process start time), computes their state (working, replied, needs you, idle) and warns when one is **stuck** waiting for a permission.\n- **Typed actions with undo.** The AI never edits a file: it ends its reply with action blocks (17 types: daily plan, inbox, personal calendar, notes, follow-ups, opening a session). The server **validates** each one, applies them one at a time and returns the inverse action, so every action can be undone from the interface.\n- **Outlook and Teams over MCP, read-only.** The syncs launch Claude Code in restricted mode with the Microsoft 365 MCP connectors and a **fixed JSON schema output**. The server validates the result and only then replaces the previous file; if anything fails validation, the old one is kept.\n- **Chat with summaries.** Every reply starts with a summary line written in the same turn (no second model call). The desktop widget shows only that line, so I can understand it at a glance in the middle of a meeting.\n- **Reminders and follow-ups.** \"Let me know if they don't reply in two hours\" creates a follow-up that closes itself when the message arrives and, if it expires, shows up as a card. Everything runs on the local clock and costs **zero tokens**.\n- **Providers with fallback.** Claude Code or any OpenAI-compatible service (Ollama, LM Studio, OpenRouter). If one runs out of quota or credit, or the network drops, the chat moves on to the next.\n\n### Resilience\n- Atomic writes of the data files and validation of each one before replacing it.\n- A chat process that **restarts itself with growing backoff**, resumes the same conversation and offers \"Repair and retry\" if one got stuck.\n- Classification of each provider's failures (quota, rate limit with wait, billing, authentication, network down) to decide whether to skip it, mark it exhausted or stop.\n- Requests to sessions survive an outage: the HTTP inbox keeps them even if the process that asked has already finished.\n\n### Technical details\n- Own HTTP server with **live events (SSE)** to the interface, only on 127.0.0.1 and with an origin check on every non-GET request.\n- Detection of Teams and Outlook updates without polling any cloud: read-only reading of the Windows notifications database with **node:sqlite** and **UI Automation**.\n- Desktop widget in WPF through PowerShell, and pure, testable logic in almost every module, with more than **1,300 tests** on Node's native runner.\n- Explicit security: the chat with Claude Code runs with broad permissions, so the code blocks committing and pushing by default, with its own list to add more limits.",
         "gallery": [
-          "Lunatic: Today screen with the assistant chat, the sessions, the agenda and the plan for the day",
-          "Lunatic: the assistant summarizes a session's fix and shows the replies that came in from other sessions",
-          "Lunatic: Claude Code sessions, one of them waiting for a decision",
-          "Lunatic: the day's commits and touched files in a session",
-          "Lunatic: weekly calendar with the meetings",
-          "Lunatic: viewer for the files that the sessions generate",
-          "Lunatic: AI model setting per type of work",
-          "Lunatic: usage and limits for the week"
+          "Lunatic Assist: Today screen with the assistant chat, the sessions, the agenda and the plan for the day",
+          "Lunatic Assist: the assistant summarizes a session's fix and shows the replies that came in from other sessions",
+          "Lunatic Assist: Claude Code sessions, one of them waiting for a decision",
+          "Lunatic Assist: the day's commits and touched files in a session",
+          "Lunatic Assist: weekly calendar with the meetings",
+          "Lunatic Assist: viewer for the files that the sessions generate",
+          "Lunatic Assist: AI model setting per type of work",
+          "Lunatic Assist: usage and limits for the week"
         ]
       },
       "Canela-Cakes-menu": {
@@ -176,7 +176,7 @@
             ]
           },
           {
-            "title": "Lunatic: personal AI assistant",
+            "title": "Lunatic Assist: personal AI assistant",
             "meta": "Personal project, daily use · Dependency-free Node.js · Claude Code · MCP · SSE",
             "bullets": [
               "Built an orchestrator for **several Claude Code sessions at once**: it opens them in each project, sends them requests and receives their replies over HTTP into a durable inbox, with detection of live and stuck sessions.",

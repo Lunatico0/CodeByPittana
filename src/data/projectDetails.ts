@@ -22,7 +22,7 @@ export const extraProjectDetails: ExtraProjectDetails = {
     // Repo público (Lunatico0/LunaticAssist), por eso la tarjeta lleva link al código.
     // Capturas con datos de ejemplo (proyecto "Acme"), sin mails ni nombres de clientes.
     // Las capturas con datos reales de trabajo quedaron afuera a propósito.
-    name: "Lunatic",
+    name: "Lunatic Assist",
     image: "/images/lunatic.webp",
     gallery: [
       { src: "/images/lunatic/hoy.webp" },
