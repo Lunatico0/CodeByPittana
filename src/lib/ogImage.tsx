@@ -185,7 +185,7 @@ const SHOT = { w: 600, h: 478 };
 
 function ProjectImage({ project, texts }: { project: OgProject; texts: OgTexts }) {
   const hasShot = project.screenshot !== null;
-  const nameSize = project.name.length > 16 ? 64 : 84;
+  const nameSize = project.name.length > 16 ? 64 : project.name.length > 12 ? 60 : 84;
   return (
     <Frame>
       <div style={{ display: "flex", width: "100%", padding: "56px 64px", alignItems: "center" }}>
