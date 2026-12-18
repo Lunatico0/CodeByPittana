@@ -9,6 +9,13 @@ export const extraProjectDetails: ExtraProjectDetails = {
     // El demo viene de GitHub (homepage del repo). La descripción corta, en messages (la de GitHub está en un solo idioma).
     name: "TireOps",
     image: "/images/tireops.png",
+    // Capturas de la tablet con el tenant demo (Andes Cargo), nunca datos de clientes reales.
+    gallery: [
+      { src: "/images/tireops/resumen.webp" },
+      { src: "/images/tireops/reportes.webp" },
+      { src: "/images/tireops/comprobantes.webp" },
+      { src: "/images/tireops/usuarios.webp" },
+    ],
     technologies: [
       "React.js",
       "TypeScript",
