@@ -8,14 +8,16 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 
   // Los textos del sitio viven en messages/{locale}.json y los de proyectos y CV online en
-  // messages/{locale}.projects.json (namespaces "projects" y "cvOnline"): se mezclan en un solo árbol.
-  const [base, projects] = await Promise.all([
+  // messages/{locale}.projects.json (namespaces "projects" y "cvOnline"); el caso corto de cada proyecto y su galería
+  // en messages/{locale}.cases.json (projects.items[slug].case): se mezclan en un solo árbol.
+  const [base, projects, cases] = await Promise.all([
     import(`../../messages/${locale}.json`),
     import(`../../messages/${locale}.projects.json`),
+    import(`../../messages/${locale}.cases.json`),
   ]);
 
   return {
     locale,
-    messages: deepMerge(base.default, projects.default),
+    messages: deepMerge(deepMerge(base.default, projects.default), cases.default),
   };
 });

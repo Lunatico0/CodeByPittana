@@ -5,6 +5,8 @@ import { projectMetadata } from "@lib/seo";
 import Image from "next/image";
 import TechPill from "@ui/TechPill";
 import Carousel from "@ui/Carousel";
+import ProjectCase from "@ui/ProjectCase";
+import LunaticDiagram from "@ui/LunaticDiagram";
 import PrivateRepoBadge from "@sections/Projects/PrivateRepoBadge";
 import type { ProjectCardData } from "@typings/project";
 import { markdownComponents } from "@lib/markdownComponents";
@@ -88,6 +90,10 @@ export default async function ProjectDetail(props: ProjectPageProps) {
           </ReactMarkdown>
         </div>
       )}
+
+      {fullProject.case && <ProjectCase data={fullProject.case} locale={locale} />}
+
+      {slug === "LunaticAssist" && <LunaticDiagram locale={locale} />}
 
       {/* Galería */}
       {fullProject.gallery && fullProject.gallery.length > 0 && (

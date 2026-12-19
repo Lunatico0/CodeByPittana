@@ -33,6 +33,14 @@ export const privateProjects: PrivateProject[] = [
     name: "Verōk",
     isPrivate: true,
     image: "/images/verok.png",
+    // Capturas del prototipo móvil con datos de ejemplo (usuario ficticio), nunca datos reales.
+    // El alt real sale de messages/{es,en}.cases.json, en projects.items.verok.gallery.
+    gallery: [
+      { src: "/images/verok/inicio.webp", alt: "" },
+      { src: "/images/verok/grupo.webp", alt: "" },
+      { src: "/images/verok/movs.webp", alt: "" },
+      { src: "/images/verok/metas.webp", alt: "" },
+    ],
     technologies: [
       "Next.js",
       "React.js",

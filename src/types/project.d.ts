@@ -22,6 +22,12 @@ export interface LocalProjectDetails {
   technologies: string[];
 }
 
+export interface ProjectCase {
+  problem: string;
+  did: string;
+  result: string;
+}
+
 export interface ProjectCardData {
   /** Numérico para repos de GitHub; slug de texto para proyectos privados. Es el segmento de /projects/[slug]. */
   id: number | string;
@@ -34,6 +40,8 @@ export interface ProjectCardData {
   shortDescription?: string;
   longDescription?: string;
   image?: string;
+  /** Caso corto (problema, qué hice, resultado), traducido. */
+  case?: ProjectCase;
   /** Capturas extra que se muestran como galería en el detalle. */
   gallery?: { src: string; alt: string }[];
   technologies?: string[];

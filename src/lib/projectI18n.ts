@@ -1,7 +1,7 @@
 // Pone los textos de un proyecto en el idioma pedido. Función pura: el test la corre directo con node.
 // @ts-expect-error TS5097
 import { projectSlug } from "./projectList.ts";
-import type { ProjectCardData } from "../types/project";
+import type { ProjectCardData, ProjectCase } from "../types/project";
 
 /** Textos de un proyecto en messages/{locale}.projects.json, en projects.items[slug]. */
 export interface ProjectTexts {
@@ -9,6 +9,8 @@ export interface ProjectTexts {
   longDescription?: string;
   /** Un texto alternativo por captura de la galería, en el mismo orden que los datos. */
   gallery?: string[];
+  /** Caso corto: problema, qué hice y resultado. */
+  case?: ProjectCase;
 }
 
 export type ProjectItems = Record<string, ProjectTexts>;
@@ -35,6 +37,7 @@ export function localizeProject(project: LocalizableProject, items: ProjectItems
     ...rest,
     ...(texts.shortDescription !== undefined ? { shortDescription: texts.shortDescription, description: "" } : {}),
     ...(texts.longDescription !== undefined ? { longDescription: texts.longDescription } : {}),
+    ...(texts.case ? { case: texts.case } : {}),
     ...withAlts(texts.gallery),
   };
 }

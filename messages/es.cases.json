@@ -1,0 +1,66 @@
+{
+  "projects": {
+    "ui": {
+      "case": {
+        "title": "El caso en corto",
+        "problem": "El problema",
+        "did": "Qué hice",
+        "result": "Resultado"
+      }
+    },
+    "items": {
+      "verok": {
+        "gallery": [
+          "Verōk en el celular: inicio personal con saldo total, cuentas y resumen del mes (datos de ejemplo)",
+          "Verōk en el celular: inicio de un grupo con el aporte que le falta a cada integrante (datos de ejemplo)",
+          "Verōk en el celular: movimientos del grupo agrupados por día (datos de ejemplo)",
+          "Verōk en el celular: metas de ahorro con progreso y aviso de meta en riesgo (datos de ejemplo)"
+        ],
+        "case": {
+          "problem": "Compartir gastos con otra persona suele terminar en planillas y cuentas a ojo. Las apps de gastos dividen en partes iguales, pero cuando cada uno gana distinto lo justo es que aporte en proporción a su ingreso, y eso no lo resuelve casi nada.",
+          "did": "Diseñé y construí el producto completo: un fondo común donde cada integrante aporta según su ingreso, con división automática, cierre mensual, metas y movimientos recurrentes. Le sumé seguridad seria (2FA, Passkeys, cifrado de datos sensibles), una app Android con Capacitor y CI con tests.",
+          "result": "Está en producción y lo uso todos los días. Pasó de una idea a un producto que opero yo mismo: backups nocturnos, monitoreo de errores y 629 tests que corren en cada cambio."
+        }
+      },
+      "controlCubiertas": {
+        "case": {
+          "problem": "Una empresa de transporte necesita saber dónde está cada cubierta, en qué estado y cuánto rindió. Sin un sistema, el historial se pierde y es difícil decidir cuándo recapar o cambiar.",
+          "did": "Empecé con una app de escritorio para un solo cliente y la evolucioné a un SaaS multi-tenant: una base de datos por empresa, permisos por rol, comprobantes impresos con numeración correlativa, reportes de desgaste e historial que se corrige sin borrar nada.",
+          "result": "Está en producción para TMBC y la sigo mejorando como único desarrollador. Hoy tiene versión de escritorio y web sobre el mismo backend, y una demo pública con datos de ejemplo."
+        }
+      }
+    },
+    "diagram": {
+      "lunatic": {
+        "title": "Lunatic Assist por dentro",
+        "ui": {
+          "label": "Interfaz web local",
+          "items": [
+            "Chat con el asistente",
+            "Plan del día e inbox",
+            "Calendario",
+            "Sesiones por proyecto"
+          ]
+        },
+        "server": {
+          "label": "Servidor local (Node, 127.0.0.1)",
+          "steps": [
+            "Recibe el pedido",
+            "Claude responde con acciones tipadas",
+            "Valida y aplica cada una, con deshacer",
+            "Avisa a la interfaz en vivo (SSE)"
+          ],
+          "data": "Archivos JSON locales, escritos de forma atómica"
+        },
+        "ai": {
+          "label": "Claude Code",
+          "chat": "Chat del asistente",
+          "sessions": "Una sesión por proyecto",
+          "mcp": "Outlook y Teams por MCP, solo lectura"
+        },
+        "back": "Cada sesión contesta por HTTP a un buzón durable",
+        "note": "La IA no edita nada por su cuenta: pide acciones y la app decide qué aplica. Todo corre en la máquina local."
+      }
+    }
+  }
+}

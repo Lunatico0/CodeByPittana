@@ -1,0 +1,66 @@
+{
+  "projects": {
+    "ui": {
+      "case": {
+        "title": "The case in short",
+        "problem": "The problem",
+        "did": "What I did",
+        "result": "Result"
+      }
+    },
+    "items": {
+      "verok": {
+        "gallery": [
+          "Verōk on a phone: personal home with total balance, accounts and the month summary (sample data)",
+          "Verōk on a phone: a group's home showing the contribution each member still owes (sample data)",
+          "Verōk on a phone: group transactions grouped by day (sample data)",
+          "Verōk on a phone: savings goals with progress and an at-risk warning (sample data)"
+        ],
+        "case": {
+          "problem": "Sharing expenses with someone usually ends in spreadsheets and rough math. Expense apps split evenly, but when each person earns differently the fair way is to contribute in proportion to income, and almost nothing handles that.",
+          "did": "I designed and built the whole product: a shared fund where each member contributes according to their income, with automatic splitting, monthly close, goals and recurring transactions. I added serious security (2FA, Passkeys, encryption of sensitive data), an Android app with Capacitor and CI with tests.",
+          "result": "It is in production and I use it every day. It went from an idea to a product I operate myself: nightly backups, error monitoring and 629 tests that run on every change."
+        }
+      },
+      "controlCubiertas": {
+        "case": {
+          "problem": "A transport company needs to know where each tire is, what shape it is in and how long it lasted. Without a system the history gets lost and it is hard to decide when to retread or replace.",
+          "did": "I started with a desktop app for a single client and evolved it into a multi-tenant SaaS: one database per company, role-based permissions, printed receipts with sequential numbering, wear reports and a history that is corrected without deleting anything.",
+          "result": "It is in production for TMBC and I keep improving it as the sole developer. It now has desktop and web versions on the same backend, and a public demo with sample data."
+        }
+      }
+    },
+    "diagram": {
+      "lunatic": {
+        "title": "Inside Lunatic Assist",
+        "ui": {
+          "label": "Local web interface",
+          "items": [
+            "Chat with the assistant",
+            "Day plan and inbox",
+            "Calendar",
+            "Sessions per project"
+          ]
+        },
+        "server": {
+          "label": "Local server (Node, 127.0.0.1)",
+          "steps": [
+            "Receives the request",
+            "Claude replies with typed actions",
+            "Validates and applies each one, with undo",
+            "Pushes live updates to the UI (SSE)"
+          ],
+          "data": "Local JSON files, written atomically"
+        },
+        "ai": {
+          "label": "Claude Code",
+          "chat": "Assistant chat",
+          "sessions": "One session per project",
+          "mcp": "Outlook and Teams over MCP, read-only"
+        },
+        "back": "Each session replies over HTTP to a durable mailbox",
+        "note": "The AI never edits anything by itself: it asks for actions and the app decides what to apply. Everything runs on the local machine."
+      }
+    }
+  }
+}
