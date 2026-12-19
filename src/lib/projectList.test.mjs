@@ -395,3 +395,8 @@ test("datos reales: el CV online trae los mismos bloques en es y en", () => {
     });
   });
 });
+
+test("orden de Proyectos: Verōk, TireOps y Lunatic Assist arriba, en ese orden", async () => {
+  const { GITHUB_ORDER } = await import("../data/githubProjects.ts");
+  assert.deepEqual(privateProjects.map(projectSlug).concat(GITHUB_ORDER).slice(0, 3), ["verok", "controlCubiertas", "LunaticAssist"]);
+});

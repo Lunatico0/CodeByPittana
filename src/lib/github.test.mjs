@@ -42,3 +42,14 @@ test("fetchFeaturedRepos también pide 100 repos por página", async () => {
   assert.equal(new URL(url).searchParams.get("per_page"), "100");
   assert.deepEqual(featured.map((r) => r.name), ["QRStyle"]);
 });
+
+test("destacados del home: LunaticAssist, controlCubiertas, QRStyle, Artemisa; Canela queda afuera", async () => {
+  const names = ["Canela-Cakes-menu", "Artemisa", "QRStyle", "controlCubiertas", "LunaticAssist", "DobleL"];
+  mockFetch(
+    names.map((name, id) => ({
+      id, name, fork: false, topics: name === "DobleL" ? [] : ["portfolio-featured"], html_url: "h", homepage: null, description: null,
+    }))
+  );
+  const featured = await fetchFeaturedRepos("Lunatico0");
+  assert.deepEqual(featured.map((r) => r.name), ["LunaticAssist", "controlCubiertas", "QRStyle", "Artemisa"]);
+});

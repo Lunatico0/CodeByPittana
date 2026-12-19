@@ -2,6 +2,9 @@ import type { GithubRepo, GithubLanguages, GithubApiRepo } from "@typings/projec
 
 const FEATURED_TOPIC = "portfolio-featured";
 
+/** Destacados del home, en este orden exacto. Canela-Cakes-menu queda fuera del home pero sigue en Proyectos. */
+export const FEATURED_ORDER = ["LunaticAssist", "controlCubiertas", "QRStyle", "Artemisa"];
+
 /**
  * Obtiene todos los repositorios públicos de un usuario.
  */
@@ -65,14 +68,6 @@ export async function fetchFeaturedRepos(
   limit = 4
 ): Promise<GithubRepo[]> {
   const allRepos = await fetchGithubRepos(username);
-
-  // Lista de repos que deben aparecer primero, en este orden exacto
-  const FEATURED_ORDER = [
-    "controlCubiertas",
-    "Artemisa",
-    "QRStyle",
-    "Canela-Cakes-menu"
-  ];
 
   // Filtrar solo repos con topic "portfolio-featured"
   let featuredRepos = allRepos.filter((repo) =>
