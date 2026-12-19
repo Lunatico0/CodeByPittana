@@ -48,11 +48,14 @@ export function buildGithubCards(
 /**
  * Privados primero (en su orden) y después los de GitHub (en el orden recibido).
  * Sin slugs duplicados: gana la primera aparición. `limit` > 0 recorta el total.
+ * Con `order` (slugs): solo quedan los que están en la lista, en ese orden único
+ * (públicos y privados mezclados); los privados fuera de la lista no se muestran.
  */
 export function mergeProjects(
   privates: readonly ProjectCardData[],
   github: readonly ProjectCardData[],
   limit = 0,
+  order?: readonly string[],
 ): ProjectCardData[] {
   const seen = new Set<string>();
   const merged: ProjectCardData[] = [];
@@ -64,7 +67,13 @@ export function mergeProjects(
     merged.push(project);
   }
 
-  return limit > 0 ? merged.slice(0, limit) : merged;
+  const ordered = order
+    ? merged
+        .filter((p) => order.includes(projectSlug(p)))
+        .sort((a, b) => order.indexOf(projectSlug(a)) - order.indexOf(projectSlug(b)))
+    : merged;
+
+  return limit > 0 ? ordered.slice(0, limit) : ordered;
 }
 
 /**
@@ -75,13 +84,14 @@ export async function loadProjectCards(
   privates: readonly ProjectCardData[],
   loadGithub: () => Promise<ProjectCardData[]>,
   limit = 0,
+  order?: readonly string[],
 ): Promise<{ projects: ProjectCardData[]; error: string | null }> {
   try {
     const github = await loadGithub();
-    return { projects: mergeProjects(privates, github, limit), error: null };
+    return { projects: mergeProjects(privates, github, limit, order), error: null };
   } catch (err) {
     const error = err instanceof Error ? err.message : "Error desconocido";
-    return { projects: mergeProjects(privates, [], limit), error };
+    return { projects: mergeProjects(privates, [], limit, order), error };
   }
 }
 

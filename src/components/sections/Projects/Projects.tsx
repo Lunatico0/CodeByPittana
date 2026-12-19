@@ -8,6 +8,7 @@ import { extraProjectDetails } from "@data/projectDetails";
 import { privateProjects } from "@data/privateProjects";
 import { GITHUB_ORDER, GITHUB_WHITELIST } from "@data/githubProjects";
 import { buildGithubCards, loadProjectCards, projectSlug } from "@lib/projectList";
+import { FEATURED_ORDER } from "@lib/github";
 import ButtonSecondary from "@ui/ButtonSecondary";
 import { localizeProject, type ProjectItems } from "@lib/projectI18n";
 import ProjectCard from "./ProjectCard";
@@ -55,7 +56,12 @@ export default function Projects({
 
     async function loadProjects(): Promise<void> {
       // Los privados se muestran siempre, aunque falle la API de GitHub.
-      const result = await loadProjectCards(privateProjects, loadGithubProjects, limit);
+      const result = await loadProjectCards(
+        privateProjects,
+        loadGithubProjects,
+        limit,
+        limit > 0 ? FEATURED_ORDER : undefined,
+      );
       setRawProjects(result.projects);
       setFailed(Boolean(result.error));
     }

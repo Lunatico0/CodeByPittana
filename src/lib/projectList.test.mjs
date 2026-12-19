@@ -175,15 +175,14 @@ test("next.config: /projects/tireops redirige de forma permanente a /projects/co
   );
 });
 
-test("home: controlCubiertas entra primero en los 4 destacados", async () => {
-  const featured = ["Artemisa", "Canela-Cakes-menu", "controlCubiertas", "discordBot-Musicologo", "DobleL", "QRStyle"]
+test("home: los destacados públicos salen solo de la lista del home, con controlCubiertas antes que QRStyle", async () => {
+  const featured = ["Artemisa", "Canela-Cakes-menu", "controlCubiertas", "discordBot-Musicologo", "DobleL", "QRStyle", "LunaticAssist"]
     .map((name, i) => ({ ...repo(i + 1, name), html_url: `https://github.com/x/${name}`, topics: ["portfolio-featured"] }));
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => ({ ok: true, statusText: "OK", json: async () => featured });
   try {
     const result = await fetchFeaturedRepos("x", 4);
-    assert.equal(result[0].name, "controlCubiertas");
-    assert.equal(result.length, 4);
+    assert.deepEqual(result.map((r) => r.name), ["LunaticAssist", "controlCubiertas", "QRStyle"]);
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -399,4 +398,28 @@ test("datos reales: el CV online trae los mismos bloques en es y en", () => {
 test("orden de Proyectos: Verōk, TireOps y Lunatic Assist arriba, en ese orden", async () => {
   const { GITHUB_ORDER } = await import("../data/githubProjects.ts");
   assert.deepEqual(privateProjects.map(projectSlug).concat(GITHUB_ORDER).slice(0, 3), ["verok", "controlCubiertas", "LunaticAssist"]);
+});
+
+test("home: con order mezcla públicos y privados en un orden único y deja afuera lo que no está", () => {
+  const order = ["LunaticAssist", "verok", "controlCubiertas", "QRStyle"];
+  const github = [repo(1, "QRStyle"), repo(2, "Artemisa"), repo(3, "controlCubiertas"), repo(4, "LunaticAssist")];
+  const privates = [
+    { id: "verok", name: "Verōk", isPrivate: true },
+    { id: "interno", name: "Interno", isPrivate: true },
+  ];
+  const result = mergeProjects(privates, github, 8, order);
+  assert.deepEqual(result.map(projectSlug), order);
+  assert.equal(result[1].isPrivate, true);
+});
+
+test("home: si GitHub falla, loadProjectCards con order igual muestra Verōk", async () => {
+  const { projects } = await loadProjectCards(
+    [{ id: "verok", name: "Verōk", isPrivate: true }],
+    async () => {
+      throw new Error("x");
+    },
+    8,
+    ["LunaticAssist", "verok"],
+  );
+  assert.deepEqual(projects.map(projectSlug), ["verok"]);
 });

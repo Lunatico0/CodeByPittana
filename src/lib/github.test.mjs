@@ -4,7 +4,7 @@
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
 
-import { fetchFeaturedRepos, fetchGithubRepos } from "./github.ts";
+import { FEATURED_ORDER, fetchFeaturedRepos, fetchGithubRepos } from "./github.ts";
 
 const originalFetch = globalThis.fetch;
 
@@ -43,7 +43,7 @@ test("fetchFeaturedRepos también pide 100 repos por página", async () => {
   assert.deepEqual(featured.map((r) => r.name), ["QRStyle"]);
 });
 
-test("destacados del home: LunaticAssist, controlCubiertas, QRStyle, Artemisa; Canela queda afuera", async () => {
+test("destacados públicos del home: LunaticAssist, controlCubiertas, QRStyle; Artemisa y Canela quedan afuera", async () => {
   const names = ["Canela-Cakes-menu", "Artemisa", "QRStyle", "controlCubiertas", "LunaticAssist", "DobleL"];
   mockFetch(
     names.map((name, id) => ({
@@ -51,5 +51,9 @@ test("destacados del home: LunaticAssist, controlCubiertas, QRStyle, Artemisa; C
     }))
   );
   const featured = await fetchFeaturedRepos("Lunatico0");
-  assert.deepEqual(featured.map((r) => r.name), ["LunaticAssist", "controlCubiertas", "QRStyle", "Artemisa"]);
+  assert.deepEqual(featured.map((r) => r.name), ["LunaticAssist", "controlCubiertas", "QRStyle"]);
+});
+
+test("orden único del home: Lunatic Assist, Verōk, TireOps, QRStyle", () => {
+  assert.deepEqual(FEATURED_ORDER, ["LunaticAssist", "verok", "controlCubiertas", "QRStyle"]);
 });
