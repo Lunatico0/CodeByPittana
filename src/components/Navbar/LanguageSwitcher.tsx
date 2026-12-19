@@ -11,7 +11,7 @@ interface LanguageSwitcherProps {
   onSwitch?: () => void;
 }
 
-/** Selector compacto "ES · EN": cambia el idioma conservando la ruta, la query y el hash. */
+/** Selector compacto ES / EN (la píldora marca el activo): cambia el idioma conservando la ruta, la query y el hash. */
 export default function LanguageSwitcher({ className = "", touch = false, onSwitch }: LanguageSwitcherProps) {
   const t = useTranslations("common");
   const locale = useLocale();
@@ -29,7 +29,9 @@ export default function LanguageSwitcher({ className = "", touch = false, onSwit
     router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: next, scroll: false });
   };
 
-  const sizing = touch ? "min-h-11 min-w-11 px-3" : "px-2.5 py-1.5";
+  // Mismo ancho y alto para ES y EN, texto centrado con flex. `pt-[3px]` compensa la línea base
+  // de Josefin Sans, que deja las mayúsculas un poco altas dentro de la caja.
+  const sizing = touch ? "h-11 w-14" : "h-8 w-11";
 
   return (
     <div
@@ -37,29 +39,23 @@ export default function LanguageSwitcher({ className = "", touch = false, onSwit
       aria-label={t("language")}
       className={`inline-flex items-center rounded-full border border-accent/40 p-0.5 text-sm font-medium ${className}`}
     >
-      {routing.locales.map((code, index) => {
+      {routing.locales.map((code) => {
         const isActive = code === locale;
         return (
-          <span key={code} className="inline-flex items-center">
-            {index > 0 && (
-              <span aria-hidden="true" className="text-text/30 select-none">
-                ·
-              </span>
-            )}
-            <button
-              type="button"
-              lang={code}
-              aria-label={labels[code].aria}
-              aria-current={isActive ? "true" : undefined}
-              onClick={() => change(code)}
-              className={`${sizing} rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
-                ? "bg-primary/30 text-text"
-                : "text-text/40 hover:text-text"
-                }`}
-            >
-              {labels[code].text}
-            </button>
-          </span>
+          <button
+            key={code}
+            type="button"
+            lang={code}
+            aria-label={labels[code].aria}
+            aria-current={isActive ? "true" : undefined}
+            onClick={() => change(code)}
+            className={`${sizing} inline-flex items-center justify-center rounded-full leading-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
+              ? "bg-primary/30 text-text"
+              : "text-text/40 hover:text-text"
+              }`}
+          >
+            <span className="pt-[3px]">{labels[code].text}</span>
+          </button>
         );
       })}
     </div>
