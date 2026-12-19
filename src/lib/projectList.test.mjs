@@ -196,8 +196,8 @@ test("getProjectLinks: repo publico conserva GitHub y el texto de Discord", () =
   assert.equal(links.site?.kind, "discord");
 });
 
-test("datos reales: Vela1 y Verōk privados, en ese orden, sin repo; Vela1 sin imagen", () => {
-  assert.deepEqual(privateProjects.map(projectSlug), ["vela1", "verok"]);
+test("datos reales: Verōk es el único privado, sin repo, y Vela1 no es un proyecto", () => {
+  assert.deepEqual(privateProjects.map(projectSlug), ["verok"]);
   for (const p of privateProjects) {
     assert.equal(p.isPrivate, true);
     assert.equal(p.gitUrl, undefined);
@@ -208,7 +208,7 @@ test("datos reales: Vela1 y Verōk privados, en ese orden, sin repo; Vela1 sin i
       assert.ok(localized.longDescription.length > 0, `${lang}: ${p.id} sin descripcion larga`);
     }
   }
-  assert.equal(privateProjects[0].image, undefined, "Vela1 va sin imagen");
+  for (const lang of ["es", "en"]) assert.equal(itemsOf(lang).vela1, undefined, `${lang}: Vela1 no tiene card de proyecto`);
 });
 
 test("datos reales: los textos de Vela1 no traen estado de productos ni datos internos", () => {
@@ -372,13 +372,9 @@ test("datos reales: los textos de proyectos y del CV, en es y en, no traen frase
   }
 });
 
-test("datos reales: Vela1 es una plataforma SaaS para comercios, sin porcentajes", () => {
+test("datos reales: Vela1 en el CV es una plataforma SaaS para comercios, sin porcentajes", () => {
   const expected = { es: /plataforma SaaS para comercios/, en: /SaaS platform for merchants/ };
   for (const lang of ["es", "en"]) {
-    const vela = itemsOf(lang).vela1;
-    assert.match(vela.shortDescription, expected[lang]);
-    assert.match(vela.longDescription, expected[lang]);
-    assert.doesNotMatch(JSON.stringify(vela), /\d\s?%/);
     const cvVela = MESSAGES[lang].cvOnline.sections[0].items.slice(0, 4);
     assert.match(cvVela[0].description, expected[lang]);
     assert.doesNotMatch(JSON.stringify(cvVela), /\d\s?%/);

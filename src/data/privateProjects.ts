@@ -1,7 +1,8 @@
 import type { PrivateProject } from "../types/project";
 
 /**
- * Proyectos con repositorio privado: no vienen de la API de GitHub.
+ * Proyectos propios con repositorio privado: no vienen de la API de GitHub.
+ * Vela1 no está acá: es experiencia laboral y vive solo en Experience (src/data/experience.ts).
  * Se muestran primero en Proyectos (home y /projects), en este orden, con el badge
  * "Repositorio privado" y sin link al código. `id` es el slug de /projects/[slug].
  *
@@ -13,21 +14,6 @@ import type { PrivateProject } from "../types/project";
  * Demo: `siteUrl` es opcional; solo se muestra el link si existe.
  */
 export const privateProjects: PrivateProject[] = [
-  {
-    id: "vela1",
-    name: "Vela1",
-    isPrivate: true,
-    technologies: [
-      "Flutter",
-      "Dart",
-      "Drift",
-      "NestJS",
-      "MongoDB",
-      "React.js",
-      "Next.js",
-      "TypeScript",
-    ],
-  },
   {
     id: "verok",
     name: "Verōk",
